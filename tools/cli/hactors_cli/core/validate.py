@@ -40,6 +40,10 @@ BLOCKING_SEVERITIES = frozenset({"critical", "high"})
 BLOCKING_STATE = "open"
 TASK_CLOSED_STATUS = "done"
 RELATION_FIELDS = frozenset({"source", "target", "relation"})
+RELATION_VOCABULARY = frozenset({
+    "derives", "depends-on", "informs", "validated-by", "supersedes",
+    "verifies", "supports", "affects", "derived_from", "compatible_with", "uses",
+})
 COUNTER_ID_PATTERNS = {
     "task": re.compile(r"TASK-([0-9]{5,})"),
     "action": re.compile(r"ACT-([0-9]{5,})"),
@@ -438,6 +442,12 @@ def _check_relation_targets(project: Path, relations: list, identities: set[str]
             for field in element
             if field not in RELATION_FIELDS
         )
+        relation = element.get("relation")
+        if isinstance(relation, str) and relation and relation not in RELATION_VOCABULARY:
+            findings.append(
+                f"{where}: `relation` '{relation}' no es un valor del vocabulario de "
+                "RELATIONSHIPS.md."
+            )
         target = element.get("target")
         if not isinstance(target, str) or not target:
             continue

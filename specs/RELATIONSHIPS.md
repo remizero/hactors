@@ -31,6 +31,7 @@ En la lista `relations:` de un documento el origen es implícito y es el propio 
 | `informs` | Fuente de información → artefacto informado; no bloquea por sí misma. | [RFC.md](RFC.md#relaciones) |
 | `validated-by` | Artefacto objeto de validación → artefacto que define esa validación. | [RFC.md](RFC.md#relaciones) |
 | `supersedes` | Sucesor → sustituido, sin borrarlo. | [RFC.md](RFC.md#relaciones) |
+| `verifies` | Evidencia → criterio u objetivo dentro del artefacto que los define. | [EVD_TEMPLATE.md](templates/EVD_TEMPLATE.md#relaciones-de-aplicabilidad) |
 | `supports` | Evidencia → afirmación concreta del artefacto que respalda. | [EVD_TEMPLATE.md](templates/EVD_TEMPLATE.md#relaciones-de-aplicabilidad) |
 | `affects` | Hallazgo → artefacto afectado. | [FND_TEMPLATE.md](templates/FND_TEMPLATE.md#relaciones-de-afectación) |
 | `derived_from` | Artefacto derivado → su antecedente: identidad HRN → versión exacta del HRN antecedente, o TEST → TEST antecedente. | [HRN_TEMPLATE.md](templates/HRN_TEMPLATE.md#relaciones), [TESTS.md](TESTS.md#relaciones) |
@@ -64,7 +65,7 @@ Una arista declarada no se borra silenciosamente: se sustituye por otra con `sup
 
 Toda relación documental debe representarse en el grafo del proyecto dentro de la misma operación que crea o modifica el artefacto que la produce, conforme a [HACTORS_SYSTEM.md](HACTORS_SYSTEM.md#relaciones-del-proyecto).
 
-`hactors validate` comprueba la resolución de cada `target` y la completitud de las aristas que la tabla de traducción produce; no resuelve `source`, no resuelve el fragmento de un `target`, no valida `relation` contra este vocabulario ni denuncia una arista que ningún documento declare, conforme a [HACTORS_SYSTEM.md](HACTORS_SYSTEM.md#grafo-del-proyecto). Lo que la comprobación deja fuera sigue siendo responsabilidad de quien declara la relación.
+`hactors validate` comprueba la resolución de cada `target`, que cada `relation` del grafo del proyecto sea un valor de este vocabulario, y la completitud de las aristas que la tabla de traducción produce; no resuelve `source`, no resuelve el fragmento de un `target` ni denuncia una arista que ningún documento declare, conforme a [HACTORS_SYSTEM.md](HACTORS_SYSTEM.md#grafo-del-proyecto). Lo que la comprobación deja fuera sigue siendo responsabilidad de quien declara la relación.
 
 Una discrepancia se resuelve desde la fuente con autoridad: el documento aprobado sobre su representación en el grafo. El grafo no es una segunda fuente capaz de desmentir al documento, ni una vista lo es de ninguno de los dos, conforme a [VIEWS.md](VIEWS.md).
 

@@ -586,6 +586,21 @@ def test_relation_element_rejects_alien_fields(hactors_root, project):
     ]
 
 
+def test_relation_element_rejects_a_value_outside_the_vocabulary(hactors_root, project):
+    rfc_document(project, actions=ACTIONS)
+    set_relations(project, [edge("RFC-A00001", "RFC-A00001", "confirma")])
+    assert validate(hactors_root, project) == [
+        "manifest.yaml: relations[1]: `relation` 'confirma' no es un valor del vocabulario "
+        "de RELATIONSHIPS.md."
+    ]
+
+
+def test_relation_element_admits_the_evidence_vocabulary(hactors_root, project):
+    rfc_document(project, actions=ACTIONS)
+    set_relations(project, [edge("RFC-A00001", "RFC-A00001", "verifies")])
+    assert validate(hactors_root, project) == []
+
+
 @pytest.mark.parametrize(
     "target, setup",
     [
