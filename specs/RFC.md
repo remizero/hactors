@@ -1,0 +1,77 @@
+# RFC
+
+## Definición y finalidad
+
+Una RFC especifica qué debe conseguirse, por qué y bajo qué condiciones.
+Es propietaria del requerimiento propuesto y, tras su aprobación, de la definición
+congelada contra la que se conduce y comprueba el trabajo.
+
+La RFC no registra los resultados observados de sus ejecuciones.
+Su estructura documental es [RFC_TEMPLATE.md](templates/RFC_TEMPLATE.md).
+Su participación en la ejecución se define en
+[HACTORS_SYSTEM.md](HACTORS_SYSTEM.md).
+
+## Identidad
+
+La identidad y el nombre del archivo se rigen por
+[NOMENCLATURE.md](NOMENCLATURE.md#combinaciones-admitidas).
+
+## Metadata
+
+La metadata se expresa en Markdown, con los campos de la plantilla.
+Declara tipo, ámbito, estado, fecha, proponente y las referencias de origen,
+sustitución, dependencia, módulos afectados y relaciones.
+La fecha de finalización pertenece a cada ejecución, no a la RFC.
+
+`supersedes` identifica la RFC sustituida; `superseded_by`, su sucesora.
+Las dos referencias deben ser coherentes cuando se registra una sustitución.
+
+## Contenido
+
+El cuerpo expresa contexto, problema, objetivos, requerimientos, restricciones,
+invariantes, alcance excluido, especificaciones aplicables y solución propuesta.
+Incluye los contratos, cambios de propiedad, dependencias, acciones, migración,
+beneficios, riesgos, alternativas, consecuencias previstas, impacto documental,
+verificación requerida, criterios de aceptación y referencias que correspondan.
+
+G, REQ, AC, INV y ACT son elementos identificables dentro de la RFC.
+Sus referencias se rigen por
+[NOMENCLATURE.md](NOMENCLATURE.md#elementos-internos).
+Su definición permanece en la RFC.
+
+El cuerpo distingue lo exigido o previsto de lo observado durante una ejecución.
+No incorpora notas de cumplimentación, recordatorios de uso ni explicaciones
+del funcionamiento de HACTORS; estas pertenecen a su normativa o documentación.
+
+## Ciclo de vida
+
+La RFC se crea en `proposed`, estado en el que puede editarse.
+Las únicas transiciones permitidas son:
+
+- `proposed → approved`.
+- `proposed → superseded`.
+
+`approved` y `superseded` son terminales: desde ellos no se permite modificar
+el cuerpo, la metadata, la identidad ni eliminar el documento.
+La operación que fija el estado terminal es la última modificación permitida.
+Una RFC aprobada no puede pasar posteriormente a `superseded`.
+
+## Sustitución
+
+Antes de pasar a `superseded`, debe registrarse `superseded_by` con una
+sucesora existente, distinta de la propia RFC y cuya referencia `supersedes`
+identifique a la sustituida.
+El orden es registrar la sucesora, comprobar la coherencia y fijar el estado.
+La CLI debe validar la operación completa antes de persistirla para evitar
+que un fallo deje una sustitución parcialmente registrada.
+
+## Comprobación de inmutabilidad
+
+La CLI debe rechazar operaciones que alteren una RFC previamente congelada.
+CI debe detectar modificaciones, eliminaciones y cambios de identidad de RFC
+congeladas, incluidas las ediciones realizadas fuera de la CLI.
+
+La comprobación compara con una revisión anterior de confianza; leer solamente
+el estado del archivo modificado no demuestra su inmutabilidad.
+Cambiar manualmente un estado terminal a `proposed` no habilita su edición.
+La selección y protección de esa revisión de confianza quedan por especificar.
