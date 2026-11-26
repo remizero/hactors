@@ -35,10 +35,17 @@ def create(args, root):
     return RfcController(root).create(args.project, args.type, args.title, fields=fields, sections=sections)
 
 
+def update(args, root):
+    fields, sections = payload(args)
+    if not fields and not sections:
+        raise RfcError("Indique al menos un campo o sección para actualizar.")
+    return RfcController(root).update(args.project, args.rfc, fields=fields, sections=sections)
+
 
 def register(subparsers):
     for name, handler, description in (
         ("create-rfc", create, "Crear una RFC en proposed desde la plantilla vigente."),
+        ("update-rfc", update, "Completar o sustituir campos y secciones de una RFC proposed."),
     ):
         parser = subparsers.add_parser(name, help=description, description=description)
         parser.add_argument("--project", required=True, help="Proyecto bajo projects/; se crea si no existe.")

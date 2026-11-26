@@ -146,7 +146,10 @@ class RfcTests(unittest.TestCase):
         result = json.loads(out.getvalue())
         self.assertIn("Contexto desde archivo.", result["content"])
         self.assertIn("- **scope:** Local", result["content"])
-
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            code = main(["--root", str(self.root), "update-rfc", "--project", "demo",
+                         "--rfc", result["identity"], "--field", "status=approved"])
+        self.assertEqual(code, 1)
 
 
 if __name__ == "__main__":
