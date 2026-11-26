@@ -1,0 +1,54 @@
+import json
+from pathlib import Path
+
+from ..controller import RfcController, RfcError
+
+
+def pairs(values):
+    result = {}
+    for value in values:
+        key, separator, content = value.partition("=")
+        if not separator or not key or key in result:
+            raise RfcError("Use CLAVE=VALOR sin claves duplicadas.")
+        result[key] = content
+    return result
+
+
+def payload(args):
+    data = json.loads(args.data.read_text(encoding="utf-8")) if args.data else {}
+    if not isinstance(data, dict) or set(data) - {"metadata", "sections"}:
+        raise RfcError("El archivo de datos solo admite metadata y sections.")
+    for name in ("metadata", "sections"):
+        if not isinstance(data.get(name, {}), dict):
+            raise RfcError(f"{name} debe ser un objeto JSON.")
+    fields = {**data.get("metadata", {}), **pairs(args.field)}
+    sections = {**data.get("sections", {}), **pairs(args.section)}
+    for heading, filename in pairs(args.section_file).items():
+        if heading in sections:
+            raise RfcError(f"Sección duplicada: {heading}")
+        sections[heading] = Path(filename).read_text(encoding="utf-8")
+    return fields, sections
+
+
+def create(args, root):
+    fields, sections = payload(args)
+    return RfcController(root).create(args.project, args.type, args.title, fields=fields, sections=sections)
+
+
+
+def register(subparsers):
+    for name, handler, description in (
+        ("create-rfc", create, "Crear una RFC en proposed desde la plantilla vigente."),
+    ):
+        parser = subparsers.add_parser(name, help=description, description=description)
+        parser.add_argument("--project", required=True, help="Proyecto bajo projects/; se crea si no existe.")
+        parser.add_argument("--data", type=Path, help="JSON con objetos metadata y sections.")
+        parser.add_argument("--field", action="append", default=[], metavar="CLAVE=VALOR")
+        parser.add_argument("--section", action="append", default=[], metavar="ENCABEZADO=TEXTO")
+        parser.add_argument("--section-file", action="append", default=[], metavar="ENCABEZADO=ARCHIVO")
+        if name == "create-rfc":
+            parser.add_argument("--type", required=True)
+            parser.add_argument("--title", required=True)
+        else:
+            parser.add_argument("--rfc", required=True, help="Identificador, sin título ni extensión.")
+        parser.set_defaults(handler=handler)
