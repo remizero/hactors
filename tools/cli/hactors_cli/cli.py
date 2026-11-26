@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from .commands import rfc
+from .commands import project, rfc
 
 
 def discover_root():
@@ -21,6 +21,7 @@ def main(argv=None):
     parser.add_argument("--json", action="store_true", help="Salida estructurada.")
     subparsers = parser.add_subparsers(dest="command", required=True)
     rfc.register(subparsers)
+    project.register(subparsers)
     args = parser.parse_args(argv)
     try:
         result = args.handler(args, args.root or discover_root())
