@@ -6,3 +6,11 @@
 [x] Centralizar la norma de no duplicación en specs/FUNDATIONS.md y referenciarla desde las normas existentes.
 [x] Incorporar en ARTIFACTS.md los tipos de RFC antes de las familias y referenciarlos desde RFC.md.
 [x] Crear NOMENCLATURE.md y centralizar las reglas de nombres e identificadores existentes.
+[x] Implementar un controlador RFC reutilizable con creación, actualización proposed y asignación persistente de identidades.
+[x] Implementar los comandos modulares create-rfc y update-rfc y documentar su uso.
+[x] Verificar creación, actualización, restricciones y concurrencia mediante pruebas aisladas.
+[x] Implementar create-project con project.yaml y controlador reutilizable.
+[x] Centralizar los contadores en project.yaml e integrar la creación de RFC.
+[x] Documentar y verificar proyectos, contadores y compatibilidad con el registro anterior.
+[x] Centralizar la documentación de la CLI en docs/CLI.md con presentación, opciones y ejemplos por comando.
+[x] Crear commits separados de normativa, comandos CLI y documentación, verificando cada etapa.
