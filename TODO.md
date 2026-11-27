@@ -15,3 +15,4 @@
 [x] Centralizar la documentación de la CLI en docs/CLI.md con presentación, opciones y ejemplos por comando.
 [x] Crear commits separados de normativa, comandos CLI y documentación, verificando cada etapa.
 [x] Normar la solicitud por prompt y el contenedor por RFC con ejecuciones numeradas localmente.
+[x] Crear rfcs/, instances/ y standards/ al inicializar un proyecto y documentar la estructura.

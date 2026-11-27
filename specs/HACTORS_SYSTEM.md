@@ -67,7 +67,13 @@ definición aprobada y registran la información propia de esa ejecución.
 
 Los artefactos residen en sus directorios de proyecto; la instancia los
 relaciona conforme a [FUNDATIONS.md, norma 1](FUNDATIONS.md#norma-1).
-`actions/` aloja las ACT, `evidence/` las EVD y `findings/` los FND.
+La ubicación de los artefactos de trabajo y resultados, en la raíz del proyecto
+o dentro de cada ejecución, queda pendiente de definición.
+
+## Estructura inicial del proyecto
+
+Al crear un proyecto se generan `rfcs/`, `instances/` y `standards/` en su raíz.
+La estructura interna y los directorios adicionales se definen por separado.
 
 ## Actores y estándares
 

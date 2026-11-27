@@ -54,6 +54,24 @@ class ProjectTests(unittest.TestCase):
             self.controller.create("demo", "Reemplazo")
         self.assertEqual(first.path.read_text(), first.content)
 
+    def test_explicit_and_implicit_creation_initialize_only_agreed_directories(self):
+        explicit = self.controller.create("explicit").path.parent
+        RfcController(self.root).create("implicit", "IM", "Ejemplo")
+        implicit = self.root / "projects/implicit"
+        for project in (explicit, implicit):
+            self.assertEqual(
+                {entry.name for entry in project.iterdir() if entry.is_dir()},
+                {"rfcs", "instances", "standards", ".hactors"},
+            )
+
+    def test_implicit_initialization_rejects_directory_symlink(self):
+        project = self.root / "projects/demo"
+        project.mkdir()
+        (project / "instances").symlink_to(self.root, target_is_directory=True)
+        with self.assertRaises(RfcError):
+            RfcController(self.root).create("demo", "IM", "Ejemplo")
+        self.assertFalse((project / "project.yaml").exists())
+
     def test_existing_unmanaged_directory_is_not_adopted_by_create(self):
         path = self.root / "projects/demo"
         path.mkdir()

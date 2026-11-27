@@ -78,7 +78,10 @@ hactors create-project --name cosa --description "Proyecto COSA"
 ```
 
 Crea `projects/cosa/project.yaml` con `name`, `description`, `created_at` en UTC
-y `counters` a cero. Un directorio de proyecto
+y `counters` a cero, y genera los directorios de la
+[estructura inicial del proyecto](../specs/HACTORS_SYSTEM.md#estructura-inicial-del-proyecto).
+El directorio técnico `.hactors/` contiene el archivo de bloqueo de operaciones.
+Un directorio de proyecto
 existente no se sobrescribe. Los nombres admiten letras ASCII, números, guion
 y guion bajo, comenzando por una letra o número.
 
@@ -207,7 +210,8 @@ Recibe `RfcResult` (identidad, ruta y contenido); los errores de dominio usan
 ## Persistencia y límites
 
 Se crea `projects/<proyecto>/rfcs/` si es necesario. La creación implícita de
-proyectos por `create-rfc` se conserva y también genera su `project.yaml`.
+proyectos por `create-rfc` utiliza la misma inicialización que
+[create-project](#create-project). Los proyectos ya existentes no se reorganizan.
 El manifiesto es la única fuente de los contadores. El registro operativo
 `.hactors/rfc-state.json` del proyecto conserva únicamente identidades observadas;
 `rfc.lock` coordina escritores cooperantes en el mismo sistema de archivos.

@@ -109,8 +109,17 @@ class ProjectController:
             manifest = path / "project.yaml"
             if manifest.exists():
                 raise ProjectError("El proyecto ya existe.")
-            self.save(manifest, data)
+            self._initialize(path, data)
         return ProjectResult(name, manifest, manifest.read_text(encoding="utf-8"))
+
+    def _initialize(self, path, data):
+        directories = [path / name for name in ("rfcs", "instances", "standards")]
+        for directory in directories:
+            if directory.is_symlink() or (directory.exists() and not directory.is_dir()):
+                raise ProjectError(f"No se puede crear el directorio: {directory.name}")
+        for directory in directories:
+            directory.mkdir(exist_ok=True)
+        self.save(path / "project.yaml", data)
 
     def ensure_locked(self, path):
         """Usar únicamente dentro del bloqueo; conserva la creación implícita de RFC."""
@@ -118,5 +127,5 @@ class ProjectController:
         if manifest.exists():
             return self.load(manifest, path.name)
         data = self._new(path.name, "")
-        self.save(manifest, data)
+        self._initialize(path, data)
         return data
