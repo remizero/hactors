@@ -1,0 +1,14 @@
+<aside class="col-side">
+  <h2>Proyectos</h2>
+  <nav class="panel" aria-label="Proyectos">
+    {% for project in data.projects %}
+    <a class="pitem{% if data.selected and data.selected.name == project.name %} is-selected{% endif %}"
+       href="{{ url_for(request.endpoint, proyecto=project.name) }}">
+      <strong>{{ project.name }}</strong>
+      <span>{{ project.description }}</span>
+      <span class="badge">{{ project.rfcs|length }} RFC</span>
+      {% if project.problems %}<span class="badge is-bad">{{ project.problems|length }} inconsistencias</span>{% endif %}
+    </a>
+    {% else %}<p>No hay proyectos disponibles.</p>{% endfor %}
+  </nav>
+</aside>

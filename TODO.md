@@ -18,3 +18,6 @@
 [x] Crear rfcs/, instances/ y standards/ al inicializar un proyecto y documentar la estructura.
 [x] Crear el proyecto hactors mediante la CLI para gestionar el desarrollo de HACTORS v2.
 [x] Crear y verificar una RFC inicial de ejecución trazable y visualización para el proyecto hactors.
+[x] Importar Success y la configuración del viewer de v1 sin trasladar su entorno virtual ni archivos de ejecución.
+[x] Adaptar la lectura del viewer a HACTORS v2 y separar su presentación en plantillas modulares.
+[x] Recrear el entorno del viewer, documentar el arranque y verificar su funcionamiento aislado de v1.

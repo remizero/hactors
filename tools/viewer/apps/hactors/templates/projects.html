@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  {% include "partials/header.html" %}
+  {% include "partials/totals.html" %}
+  <div class="shell">
+    {% include "partials/navigation.html" %}
+    <main>{% include "partials/content.html" %}</main>
+    {% include "partials/operations.html" %}
+  </div>
+{% endblock %}

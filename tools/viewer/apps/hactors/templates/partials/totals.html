@@ -1,0 +1,11 @@
+<section class="wildcards">
+  <h2>Proyecto y especificaciones</h2>
+  <div class="panel">
+    <div class="cards">
+      {% for label, count in [('Proyectos', data.counts.projects), ('RFC', data.counts.rfcs), ('Inconsistencias', data.counts.problems)] %}
+      <div class="card"><div class="label">{{ label }}</div><div class="count">{{ count }}</div></div>
+      {% endfor %}
+    </div>
+    {% for problem in data.problems %}<p class="broken" role="alert">{{ problem }}</p>{% endfor %}
+  </div>
+</section>

@@ -1,0 +1,22 @@
+# Viewer de HACTORS — dependencias de Success.
+#
+# Flask-SQLAlchemy y la pila de marshmallow están aunque el viewer no use base
+# de datos: SuccessController importa SuccessModel (declarativo de SQLAlchemy)
+# y SuccessInput utiliza SuccessSchema (mm.SQLAlchemySchema). Esas dependencias
+# se resuelven al cargar las clases de infraestructura.
+#
+# La CLI de HACTORS no va aquí: se instala aparte con `pip install -e ../cli`,
+# que es lo que aporta hactors_cli y su dependencia PyYAML.
+
+Flask
+Flask-SQLAlchemy
+flask-marshmallow
+marshmallow-sqlalchemy
+python-dotenv
+python-json-logger
+colorama
+pytz
+
+# El renderizador de markdown de la vista de artefacto del visor: no es
+# dependencia de Success, es del visor mismo.
+mistune

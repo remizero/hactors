@@ -1,0 +1,28 @@
+{% if data.selected %}
+  <h2>{{ data.selected.name }}</h2>
+  <section class="panel">
+    {% for problem in data.selected.problems %}<p class="broken" role="alert">{{ problem }}</p>{% endfor %}
+    {% if data.document %}
+      <p><a href="{{ url_for(request.endpoint, proyecto=data.selected.name) }}">Volver a las RFC del proyecto</a></p>
+      <span class="badge">{{ data.document.status }}</span>
+      <p><code>{{ data.document.path }}</code></p>
+      <article class="prose">{{ data.document.html|safe }}</article>
+    {% else %}
+      <p>{{ data.selected.description }}</p>
+      {% if data.selected.created_at %}<p>Creado: <time>{{ data.selected.created_at }}</time></p>{% endif %}
+      <h3>RFC</h3>
+      {% for rfc in data.selected.rfcs %}
+      <p><a href="{{ url_for(request.endpoint, proyecto=data.selected.name, documento=rfc.id) }}">{{ rfc.id }} — {{ rfc.title }}</a>
+        <span class="badge">{{ rfc.status }}</span></p>
+      {% else %}<p>Este proyecto no contiene RFC legibles.</p>{% endfor %}
+      {% if data.selected.counters %}
+      <details><summary>Correlativos reservados</summary>
+        <dl>{% for name, value in data.selected.counters.items() %}<dt><code>{{ name }}</code></dt><dd>{{ value }}</dd>{% endfor %}</dl>
+      </details>
+      {% endif %}
+    {% endif %}
+  </section>
+{% else %}
+  <h2>Explorar HACTORS v2</h2>
+  <section class="panel"><p>Selecciona un proyecto para consultar sus RFC y el contenido registrado.</p></section>
+{% endif %}
