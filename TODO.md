@@ -16,3 +16,5 @@
 [x] Crear commits separados de normativa, comandos CLI y documentación, verificando cada etapa.
 [x] Normar la solicitud por prompt y el contenedor por RFC con ejecuciones numeradas localmente.
 [x] Crear rfcs/, instances/ y standards/ al inicializar un proyecto y documentar la estructura.
+[x] Crear el proyecto hactors mediante la CLI para gestionar el desarrollo de HACTORS v2.
+[x] Crear y verificar una RFC inicial de ejecución trazable y visualización para el proyecto hactors.

@@ -1,0 +1,19 @@
+name: hactors
+description: Desarrollo de HACTORS v2 mediante su propio sistema de especificación,
+  ejecución y trazabilidad.
+created_at: '2026-11-27T22:49:38Z'
+counters:
+  task: 0
+  action: 0
+  plan: 0
+  harness: 0
+  evidence: 0
+  finding: 0
+  adr: 0
+  rfc_f: 0
+  rfc_i: 0
+  rfc_a: 0
+  rfc_d: 0
+  rfc_fx: 0
+  rfc_im: 1
+  rfc_t: 0
