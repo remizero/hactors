@@ -1,0 +1,16 @@
+<h2>{{ data.listing.label }} <span class="scope">{{ data.listing.count }}</span></h2>
+<section class="panel" aria-label="Listado de {{ data.listing.label }}">
+  {% if data.listing.entries %}
+  <ul class="collection-list">
+    {% for entry in data.listing.entries %}
+    <li>
+      {% if entry.project %}
+        <a href="{{ url_for(request.endpoint, proyecto=entry.project, documento=entry.rfc or none) }}">{{ entry.title }}</a>
+      {% else %}<span>{{ entry.title }}</span>{% endif %}
+      {% if entry.status %}<span class="badge">{{ entry.status }}</span>{% endif %}
+      {% if entry.description %}<p class="desc">{{ entry.description }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p>No hay elementos en esta categoría.</p>{% endif %}
+</section>

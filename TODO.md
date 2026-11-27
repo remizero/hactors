@@ -21,3 +21,5 @@
 [x] Importar Success y la configuración del viewer de v1 sin trasladar su entorno virtual ni archivos de ejecución.
 [x] Adaptar la lectura del viewer a HACTORS v2 y separar su presentación en plantillas modulares.
 [x] Recrear el entorno del viewer, documentar el arranque y verificar su funcionamiento aislado de v1.
+[x] Enlazar los totales del viewer con listados centrales extensibles de proyectos, RFC e inconsistencias.
+[x] Consolidar progresivamente los cambios de instancias, proyectos y viewer en commits de v2.

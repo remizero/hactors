@@ -52,6 +52,16 @@ cd tools/viewer
 - `/`: proyectos, número de RFC e inconsistencias detectadas.
 - `/?proyecto=hactors`: manifiesto y RFC del proyecto seleccionado.
 - `/?proyecto=hactors&documento=RFC-IM00001`: contenido Markdown de la RFC.
+- `/?lista=projects`: listado central de todos los proyectos.
+- `/?lista=rfcs`: listado central de RFC, identificadas también por su proyecto.
+- `/?lista=problems`: listado central de inconsistencias y su proyecto de origen.
+
+Las tarjetas de totales enlazan a estos listados globales, incluso al consultar
+un proyecto o una RFC. La tarjeta seleccionada se destaca y cada fila permite
+abrir el proyecto o documento correspondiente. Un total cero abre una lista vacía.
+Las categorías se proporcionan desde `QueryController._collections`: al añadir
+una colección con sus filas, el total y el listado se dibujan sin añadir
+condiciones específicas en las plantillas.
 
 Los nombres e identidades de los ejemplos deben sustituirse por los existentes.
 La selección es propia de la URL; no modifica un proyecto activo global.

@@ -1,4 +1,11 @@
 
+    .total-link { display: block; color: var(--text); text-decoration: none; }
+    .total-link:hover, .total-link.is-selected { border-color: var(--accent); }
+    .total-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .collection-list { margin: 0; padding-left: 1.2rem; overflow-wrap: anywhere; }
+    .collection-list li + li { margin-top: 1rem; }
+    .collection-list a { color: var(--accent); }
+
     :root {
       --bg:      #0b0e14;
       --surface: #141922;

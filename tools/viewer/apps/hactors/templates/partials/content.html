@@ -1,4 +1,6 @@
-{% if data.selected %}
+{% if data.listing %}
+  {% include "partials/listing.html" %}
+{% elif data.selected %}
   <h2>{{ data.selected.name }}</h2>
   <section class="panel">
     {% for problem in data.selected.problems %}<p class="broken" role="alert">{{ problem }}</p>{% endfor %}

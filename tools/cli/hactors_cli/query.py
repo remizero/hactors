@@ -50,7 +50,32 @@ class QueryController:
             row["problems"].append(str(error))
         return row
 
-    def load(self, project="", rfc=""):
+    def _collections(self, projects, problems):
+        """Cada colección aporta su total y filas al mismo modelo de navegación."""
+        definitions = [
+            ("projects", "Proyectos", [
+                {"title": row["name"], "description": row["description"],
+                 "project": row["name"], "rfc": "", "status": ""}
+                for row in projects
+            ]),
+            ("rfcs", "RFC", [
+                {"title": f'{rfc["id"]} — {rfc["title"]}', "description": row["name"],
+                 "project": row["name"], "rfc": rfc["id"], "status": rfc["status"]}
+                for row in projects for rfc in row["rfcs"]
+            ]),
+            ("problems", "Inconsistencias", [
+                {"title": problem, "description": row["name"],
+                 "project": row["name"], "rfc": "", "status": ""}
+                for row in projects for problem in row["problems"]
+            ] + [
+                {"title": problem, "description": "Selección solicitada",
+                 "project": "", "rfc": "", "status": ""} for problem in problems
+            ]),
+        ]
+        return [{"key": key, "label": label, "count": len(entries), "entries": entries}
+                for key, label, entries in definitions]
+
+    def load(self, project="", rfc="", collection=""):
         base = self.root / "projects"
         if not base.is_dir() or base.is_symlink():
             raise ValueError("La raíz debe contener projects/ sin enlaces simbólicos.")
@@ -71,8 +96,12 @@ class QueryController:
                 if path.is_symlink() or path.resolve().parent != (base / project / "rfcs").resolve():
                     raise ValueError("La RFC está fuera del almacenamiento permitido.")
                 document = {**item, "content": path.read_text(encoding="utf-8")}
+        collections = self._collections(projects, problems)
+        listing = next((item for item in collections if item["key"] == collection), None)
+        if collection and listing is None:
+            problems.append("La categoría solicitada no existe.")
+            collections = self._collections(projects, problems)
         return {"root": str(self.root), "projects": projects, "selected": selected,
                 "document": document, "problems": problems,
-                "counts": {"projects": len(projects),
-                           "rfcs": sum(len(row["rfcs"]) for row in projects),
-                           "problems": len(problems) + sum(len(row["problems"]) for row in projects)}}
+                "collections": collections, "listing": listing,
+                "counts": {item["key"]: item["count"] for item in collections}}

@@ -49,3 +49,31 @@ class ViewerTests(unittest.TestCase):
         self.client.get("/?proyecto=missing")
         after = {str(p): p.read_bytes() for p in root.rglob("*") if p.is_file()}
         self.assertEqual(before, after)
+
+    def test_total_links_display_global_lists_in_central_panel(self):
+        home = self.client.get("/").get_data(as_text=True)
+        for key, label in (("projects", "Proyectos"), ("rfcs", "RFC"), ("problems", "Inconsistencias")):
+            with self.subTest(key=key):
+                self.assertIn(f'href="/?lista={key}"', home)
+                page = self.client.get(f"/?lista={key}").get_data(as_text=True)
+                self.assertIn(f'aria-label="Listado de {label}"', page)
+                self.assertIn('aria-current="page"', page)
+        page = self.client.get("/?lista=rfcs").get_data(as_text=True)
+        self.assertIn('proyecto=hactors&amp;documento=RFC-IM00001', page)
+
+    def test_future_collection_uses_generic_total_and_listing(self):
+        from hactors_cli import QueryController
+        original = QueryController._collections
+
+        def with_extra(controller, projects, problems):
+            return original(controller, projects, problems) + [{
+                "key": "future", "label": "Nueva familia", "count": 1,
+                "entries": [{"title": "Registro de ejemplo", "description": "Contenido nuevo",
+                             "project": "", "rfc": "", "status": ""}],
+            }]
+
+        with patch.object(QueryController, "_collections", with_extra):
+            page = self.client.get("/?lista=future").get_data(as_text=True)
+        self.assertIn('href="/?lista=future"', page)
+        self.assertIn('aria-label="Listado de Nueva familia"', page)
+        self.assertIn("Registro de ejemplo", page)

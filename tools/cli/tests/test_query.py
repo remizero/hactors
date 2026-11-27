@@ -57,3 +57,23 @@ class QueryTests(unittest.TestCase):
         model = self.query.load("demo", result.identity)
         self.assertIsNone(model["document"])
         self.assertIn("Identidad duplicada", model["selected"]["problems"][0])
+
+    def test_global_lists_keep_project_context_and_match_totals(self):
+        for project in ("first", "second"):
+            RfcController(self.root).create(project, "IM", "Misma identidad local")
+        (self.root / "projects/broken").mkdir()
+        for key in ("projects", "rfcs", "problems"):
+            with self.subTest(key=key):
+                model = self.query.load(collection=key)
+                self.assertEqual(model["listing"]["count"], model["counts"][key])
+                self.assertEqual(len(model["listing"]["entries"]), model["counts"][key])
+        entries = self.query.load(collection="rfcs")["listing"]["entries"]
+        self.assertEqual({entry["project"] for entry in entries}, {"first", "second"})
+        self.assertEqual({entry["rfc"] for entry in entries}, {"RFC-IM00001"})
+        self.assertEqual(self.query.load(collection="problems")["listing"]["entries"][0]["project"], "broken")
+
+    def test_unknown_collection_is_reported(self):
+        result = self.query.load(collection="unknown")
+        self.assertIsNone(result["listing"])
+        self.assertEqual(result["counts"]["problems"], 1)
+        self.assertIn("La categoría solicitada no existe.", result["problems"])

@@ -21,6 +21,7 @@ class Projects(SuccessController):
         result = QueryController(root).load(
             project=str(payload.get("proyecto", "")),
             rfc=str(payload.get("documento", "")),
+            collection=str(payload.get("lista", "")),
         )
         if result["document"]:
             result["document"]["html"] = MARKDOWN(result["document"]["content"])
