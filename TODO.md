@@ -14,3 +14,4 @@
 [x] Documentar y verificar proyectos, contadores y compatibilidad con el registro anterior.
 [x] Centralizar la documentación de la CLI en docs/CLI.md con presentación, opciones y ejemplos por comando.
 [x] Crear commits separados de normativa, comandos CLI y documentación, verificando cada etapa.
+[x] Normar la solicitud por prompt y el contenedor por RFC con ejecuciones numeradas localmente.

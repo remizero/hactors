@@ -49,11 +49,14 @@ El mecanismo de asignación y de control de concurrencia queda por especificar.
 
 ## Instancias de ejecución
 
-El identificador de una instancia sigue `execution_nnnnn`.
+El contenedor de seguimiento de una RFC toma su identidad completa como nombre
+de directorio, sin descripción ni extensión. No incorpora `instance`, `run`
+ni un correlativo independiente.
+
+Dentro de ese contenedor, cada ejecución se nombra `execution_nnnnn`.
 El prefijo se escribe en minúsculas, seguido de un guion bajo y el correlativo.
-La secuencia es independiente de las de los artefactos y propia de cada proyecto;
-se aplica el rango de [correlativos](#correlativos).
-El nombre del directorio de la instancia coincide con su identificador.
+La numeración es local al contenedor; se aplica el rango de
+[correlativos](#correlativos).
 Su ubicación y función se definen en
 [HACTORS_SYSTEM.md](HACTORS_SYSTEM.md#modelo-y-ejecución).
 

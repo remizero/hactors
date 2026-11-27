@@ -37,19 +37,26 @@ Se aplica [FUNDATIONS.md, norma 1](FUNDATIONS.md#norma-1).
 WORKFLOW es el modelo que define cómo se conduce un proceso completo:
 sus pasos, dependencias, condiciones de avance y responsabilidades.
 
-Cada ejecución concreta tiene una identidad conforme a
+Cada RFC tiene un único contenedor de seguimiento dentro de
+`projects/<proyecto>/instances/`, con nombre y ejecuciones internas conforme a
 [NOMENCLATURE.md](NOMENCLATURE.md#instancias-de-ejecución).
-Se aloja en `projects/<proyecto>/instances/<identificador-de-ejecución>/`.
+El contenedor reúne una o varias ejecuciones de la misma RFC.
+Su `manifest.yaml` contiene una referencia explícita a la RFC, que debe
+resolverse y corresponder con la identidad del contenedor.
 
 La ejecución relaciona lo solicitado, los artefactos utilizados o creados,
-las acciones realizadas y los resultados. Su finalización pertenece a la
-instancia; una RFC puede participar en varias ejecuciones.
+las acciones realizadas y los resultados. La finalización se registra en cada
+ejecución; las posteriores conservan los registros de las anteriores.
 
 ## Inicio y desarrollo
 
-El primer paso es crear una RFC conforme a [RFC.md](RFC.md), utilizando
+La RFC se prepara conforme a [RFC.md](RFC.md), utilizando
 [RFC_TEMPLATE.md](templates/RFC_TEMPLATE.md).
-La ejecución del trabajo especificado requiere que la RFC esté aprobada.
+Para solicitar su ejecución basta un prompt que identifique el archivo adjunto
+o su ruta, por ejemplo «Ejecutar la RFC adjunta» o «Ejecutar la RFC ruta/RFC.md».
+No se requiere una TASK independiente para iniciar la ejecución.
+La solicitud no sustituye la aprobación exigida por el
+[ciclo de vida de la RFC](RFC.md#ciclo-de-vida).
 
 La propiedad de información de cada familia se define en
 [ARTIFACTS.md](ARTIFACTS.md#familias-y-propiedad-de-información).
