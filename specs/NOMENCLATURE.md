@@ -60,6 +60,13 @@ La numeración es local al contenedor; se aplica el rango de
 Su ubicación y función se definen en
 [HACTORS_SYSTEM.md](HACTORS_SYSTEM.md#modelo-y-ejecución).
 
+## Registros de control RFC
+
+El registro se aloja en `.hactors/rfcs/` dentro del proyecto y se nombra
+con la identidad completa de la RFC y extensión `.json`, sin descripción.
+No tiene identidad ni correlativo independientes.
+Su contenido se define en [RFC.md](RFC.md#registro-de-control).
+
 ## Elementos internos
 
 Una referencia a un elemento interno debe identificar el artefacto que lo

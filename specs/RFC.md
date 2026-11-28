@@ -55,9 +55,11 @@ Las únicas transiciones permitidas son de actor `human`:
 - `proposed → draft`.
 - `proposed → approved`.
 - `proposed → superseded`.
+- `draft → approved`.
+- `draft → superseded`.
 
-No se definen todavía transiciones de salida ni operaciones de edición para
-`draft`. Declarar un actor no acredita por sí solo la identidad del operador.
+No se definen operaciones de edición de contenido para `draft` ni una vuelta
+a `proposed`. Declarar un actor no acredita por sí solo la identidad del operador.
 
 `approved` y `superseded` son terminales: desde ellos no se permite modificar
 el cuerpo, la metadata, la identidad ni eliminar el documento.
@@ -72,6 +74,16 @@ identifique a la sustituida.
 El orden es registrar la sucesora, comprobar la coherencia y fijar el estado.
 La CLI debe validar la operación completa antes de persistirla para evitar
 que un fallo deje una sustitución parcialmente registrada.
+
+## Registro de control
+
+Cada RFC tiene un registro individual conforme a
+[NOMENCLATURE.md](NOMENCLATURE.md#registros-de-control-rfc).
+`rfc_ref` identifica la RFC y debe coincidir con el nombre del registro y con
+la identidad del documento al que se aplica la operación.
+El registro conserva el estado observado, el hash y el historial de operaciones;
+no incorpora la especificación ni los resultados de ejecución.
+Su conservación se rige por [ARTIFACTS.md](ARTIFACTS.md#conservación).
 
 ## Comprobación de inmutabilidad
 
