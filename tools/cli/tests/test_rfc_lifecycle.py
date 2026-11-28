@@ -43,6 +43,16 @@ class LifecycleTests(unittest.TestCase):
             with self.subTest(actor=actor, status=status), self.assertRaises(RfcError):
                 self.create(actor=actor, status=status)
 
+    def test_operation_query_is_read_only_and_stale_form_is_rejected(self):
+        source = self.create()
+        before = {str(p): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
+        options = self.controller.transition_options("demo", source.identity)
+        self.assertEqual(options["targets"], ["draft", "approved", "superseded"])
+        self.assertEqual(before, {str(p): p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+        self.controller.update("demo", source.identity, fields={"scope": "Nuevo alcance"})
+        with self.assertRaises(RfcError):
+            self.controller.transition("demo", source.identity, "approved", actor="human", expected_revision=options["revision"])
+
     def test_agent_cannot_transition_and_failure_preserves_source_and_counters(self):
         result = self.create()
         manifest = result.path.parent.parent / "project.yaml"
@@ -53,24 +63,41 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(manifest.read_bytes(), before)
         self.assertEqual(result.path.read_text(), result.content)
 
-    def test_draft_has_no_outgoing_transition_or_content_update(self):
+    def test_draft_allows_approval_without_backward_transition_or_content_update(self):
         result = self.create()
         draft = self.controller.transition("demo", result.identity, "draft", actor="human")
         self.assertIn("**status:** draft", draft.content)
         self.assertEqual(QueryController(self.root).load("demo", result.identity)["document"]["metadata"]["status"], "draft")
-        for target in ("proposed", "draft", "approved", "superseded"):
+        for target in ("proposed", "draft", "superseded"):
             with self.assertRaises(RfcError):
                 self.controller.transition("demo", result.identity, target, actor="human")
         with self.assertRaises(RfcError):
             self.controller.update("demo", result.identity, fields={"scope": "Cambio"})
+        self.assertEqual(self.controller.transition_options("demo", result.identity)["targets"], ["approved", "superseded"])
+        approved = self.controller.transition("demo", result.identity, "approved", actor="human")
+        self.assertIn("**status:** approved", approved.content)
+        state = json.loads((result.path.parent.parent / f".hactors/rfcs/{result.identity}.json").read_text())
+        self.assertEqual(state["history"][-1]["from"], "draft")
+
+    def test_draft_can_be_superseded_and_cannot_be_reverted_manually(self):
+        source = self.create()
+        self.controller.transition("demo", source.identity, "draft", actor="human")
+        successor = self.create(supersedes=source.identity)
+        source.path.write_text(source.content)
+        self.assertEqual(self.controller.transition_options("demo", source.identity)["targets"], [])
+        with self.assertRaises(RfcError):
+            self.controller.transition("demo", source.identity, "approved", actor="human")
+        source.path.write_text(source.content.replace("**status:** proposed", "**status:** draft"))
+        changed = self.controller.transition("demo", source.identity, "superseded", actor="human", superseded_by=successor.identity)
+        self.assertIn("**status:** superseded", changed.content)
 
     def test_approval_preserves_body_and_history_survives_content_update(self):
         result = self.create(sections={"Contexto": "```text\n- **status:** proposed\n```"})
         result = self.controller.update("demo", result.identity, fields={"scope": "Alcance"})
         approved = self.controller.transition("demo", result.identity, "approved", actor="human")
         self.assertEqual(approved.content, result.content.replace("- **status:** proposed", "- **status:** approved", 1))
-        state = json.loads((result.path.parent.parent / ".hactors/rfc-state.json").read_text())
-        history = state["observed"][result.identity]["history"]
+        state = json.loads((result.path.parent.parent / f".hactors/rfcs/{result.identity}.json").read_text())
+        history = state["history"]
         self.assertEqual([event["to"] for event in history], ["proposed", "approved"])
         self.assertEqual(history[-1]["actor"], "human")
         result.path.write_text(result.content)
@@ -134,10 +161,8 @@ class LifecycleTests(unittest.TestCase):
 
     def test_external_document_can_transition_after_structural_validation(self):
         source = self.create()
-        state_path = source.path.parent.parent / ".hactors/rfc-state.json"
-        state = json.loads(state_path.read_text())
-        state["observed"].pop(source.identity)
-        state_path.write_text(json.dumps(state))
+        state_path = source.path.parent.parent / f".hactors/rfcs/{source.identity}.json"
+        state_path.unlink()
         self.assertIn("**status:** approved", self.controller.transition("demo", source.identity, "approved", actor="human").content)
 
     def test_parallel_approval_has_exactly_one_winner(self):
@@ -191,9 +216,9 @@ class LifecycleTests(unittest.TestCase):
 
     def test_corrupt_history_is_rejected_before_state_change(self):
         source = self.create()
-        state_path = source.path.parent.parent / ".hactors/rfc-state.json"
+        state_path = source.path.parent.parent / f".hactors/rfcs/{source.identity}.json"
         state = json.loads(state_path.read_text())
-        state["observed"][source.identity]["history"] = "invalid"
+        state["history"] = "invalid"
         state_path.write_text(json.dumps(state))
         with self.assertRaises(RfcError):
             self.controller.transition("demo", source.identity, "approved", actor="human")

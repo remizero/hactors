@@ -106,7 +106,7 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(after["counters"]["rfc_im"], 23)
         for key in ("created_at", "description", "custom"):
             self.assertEqual(after[key], data[key])
-        state = json.loads((result.path.parent / ".hactors/rfc-state.json").read_text())
+        state = json.loads((result.path.parent / f".hactors/rfcs/{rfc.identity}.json").read_text())
         self.assertNotIn("counters", state)
 
     def test_old_counters_migrate_using_maximum_then_disappear(self):
@@ -120,7 +120,7 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(rfc.identity, "RFC-FX00041")
         after = yaml.safe_load(result.path.read_text())
         self.assertEqual(after["counters"]["rfc_im"], 30)
-        self.assertNotIn("counters", json.loads(state_path.read_text()))
+        self.assertFalse(state_path.exists())
 
     def test_legacy_project_without_manifest_is_migrated(self):
         path = self.root / "projects/demo/.hactors"

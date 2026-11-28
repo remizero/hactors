@@ -4,15 +4,17 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 import hashlib
-import json
 from pathlib import Path
 import re
 
 from .project import ProjectController
+from .rfc_records import RfcRecords
 from .storage import atomic_write, project_path
 
 
 RFC_STATUSES = frozenset({"proposed", "draft", "approved", "superseded"})
+RFC_TRANSITIONS = {"proposed": ("draft", "approved", "superseded"),
+                   "draft": ("approved", "superseded")}
 
 
 class RfcError(ValueError):
@@ -40,6 +42,11 @@ def metadata(text):
 class RfcController:
     def __init__(self, root):
         self.root = Path(root).resolve()
+
+    @staticmethod
+    def _transitionable(current, observed):
+        return (current in RFC_TRANSITIONS and observed not in {"approved", "superseded"}
+                and not (observed == "draft" and current == "proposed"))
 
     def _template(self):
         path = self.root / "specs/templates/RFC_TEMPLATE.md"
@@ -123,38 +130,25 @@ class RfcController:
         controller = ProjectController(self.root)
         try:
             with controller.locked(project) as path:
-                state_path = path / ".hactors/rfc-state.json"
-                if state_path.is_symlink():
-                    raise RfcError("El registro no puede ser un enlace simbólico.")
-                state = json.loads(state_path.read_text()) if state_path.exists() else {"observed": {}}
-                if not isinstance(state, dict) or set(state) not in (
-                    {"observed"}, {"counters", "observed"}
-                ) or not all(isinstance(value, dict) for value in state.values()):
-                    raise RfcError("Registro de identidades inválido.")
-                for record in state["observed"].values():
-                    if (not isinstance(record, dict)
-                        or record.get("status") not in RFC_STATUSES
-                        or not isinstance(record.get("history", []), list)
-                        or not all(isinstance(event, dict) for event in record.get("history", []))):
-                        raise RfcError("Registro de estados observados inválido.")
                 manifest = controller.ensure_locked(path)
                 manifest_path = path / "project.yaml"
-                if "counters" in state:
-                    for kind, value in state["counters"].items():
-                        if not isinstance(kind, str) or type(value) is not int or not 0 <= value <= 99999:
-                            raise RfcError("Contador anterior inválido.")
-                        key = f"rfc_{kind.lower()}"
-                        manifest["counters"][key] = max(manifest["counters"].get(key, 0), value)
-                    # Persistir primero el máximo: una interrupción no libera identidades.
-                    controller.save(manifest_path, manifest)
-                    del state["counters"]
-                    atomic_write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+                records = RfcRecords(path, RFC_STATUSES)
+                records.migrate(manifest, manifest_path, controller.save)
                 (path / "rfcs").mkdir(exist_ok=True)
-                yield path, state, state_path, manifest, manifest_path
+                yield path, {"observed": records}, records, manifest, manifest_path
         except ValueError as error:
             if isinstance(error, RfcError):
                 raise
             raise RfcError(str(error)) from error
+
+    def migrate_records(self, project):
+        """Migra el almacenamiento anterior sin cambiar los documentos RFC."""
+        directory = project_path(self.root, project)
+        if not (directory / "project.yaml").is_file():
+            raise RfcError("El proyecto debe existir antes de migrar registros.")
+        with self._storage(project):
+            pass
+        return directory / ".hactors/rfcs"
 
     def _fill(self, text, fields, sections):
         allowed = metadata(self._template())
@@ -207,13 +201,12 @@ class RfcController:
             date.fromisoformat(metadata(text)["date"])
         except ValueError as error:
             raise RfcError("La fecha RFC debe ser una fecha ISO 8601 válida.") from error
-        with self._storage(project) as (path, state, state_path, manifest, manifest_path):
+        with self._storage(project) as (path, state, records, manifest, manifest_path):
             if supersedes is not None:
                 _, _, predecessor = self._document(path, supersedes)
-                if (predecessor["status"] != "proposed"
-                    or state["observed"].get(supersedes, {}).get("status", "proposed") != "proposed"
+                if (not self._transitionable(predecessor["status"], state["observed"].get(supersedes, {}).get("status", predecessor["status"]))
                     or predecessor["superseded_by"].strip().lower() not in {"", "null", "none", "~"}):
-                    raise RfcError("La RFC antecedente debe estar proposed y sin sucesora asignada.")
+                    raise RfcError("La RFC antecedente debe estar proposed o draft y sin sucesora asignada.")
                 text = self._set_metadata(text, "supersedes", supersedes)
             counter_key = f"rfc_{rfc_type.lower()}"
             previous = manifest["counters"].get(counter_key, 0)
@@ -234,15 +227,36 @@ class RfcController:
                 stream.write(text)
             self._remember(state, identity, text)
             self._event(state, identity, actor, None, status)
-            atomic_write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+            records.save(identity)
         return RfcResult(identity, destination, text)
 
-    def transition(self, project, identity, target, *, actor="agent", superseded_by=None):
+    def transition_options(self, project, identity):
+        """Consulta de operaciones; no modifica la RFC ni registra observaciones."""
+        directory = project_path(self.root, project)
+        if not (directory / "project.yaml").is_file():
+            raise RfcError("El proyecto debe existir.")
+        legacy = directory / ".hactors/rfc-state.json"
+        if legacy.exists() or legacy.is_symlink():
+            raise RfcError("El registro anterior requiere migración mediante migrate_records antes de consultar operaciones.")
+        state = {"observed": RfcRecords(directory, RFC_STATUSES)}
+        _, text, fields = self._document(directory, identity)
+        targets = list(RFC_TRANSITIONS.get(fields["status"], ()))
+        reason = "" if targets else "No hay transiciones definidas desde este estado."
+        if not self._transitionable(fields["status"], state["observed"].get(identity, {}).get("status", fields["status"])):
+            targets = []
+            reason = "El registro persistido bloquea nuevas transiciones."
+        if fields["superseded_by"].strip().lower() not in {"", "null", "none", "~"}:
+            targets = [target for target in targets if target == "superseded"]
+        return {"targets": targets, "reason": reason,
+                "revision": hashlib.sha256(text.encode()).hexdigest()}
+
+    def transition(self, project, identity, target, *, actor="agent", superseded_by=None,
+                   expected_revision=None, successor_content=None):
         """Transición humana explícita; nunca aprueba por editar metadata genérica."""
         self._actor(actor)
         if actor != "human":
             raise RfcError("Las transiciones de RFC requieren actor human.")
-        if target not in {"draft", "approved", "superseded"}:
+        if target not in RFC_TRANSITIONS["proposed"]:
             raise RfcError("Destino no permitido.")
         if target != "superseded" and superseded_by is not None:
             raise RfcError("superseded_by solo se admite al pasar a superseded.")
@@ -251,14 +265,17 @@ class RfcController:
         directory = project_path(self.root, project)
         if not (directory / "project.yaml").is_file():
             raise RfcError("El proyecto debe existir antes de transicionar una RFC.")
-        with self._storage(project) as (path, state, state_path, _, _manifest_path):
+        with self._storage(project) as (path, state, records, _, _manifest_path):
             destination, text, fields = self._document(path, identity)
+            if expected_revision is not None and hashlib.sha256(text.encode()).hexdigest() != expected_revision:
+                raise RfcError("La RFC cambió desde que se abrió la página. Recarga y revisa su contenido.")
             observed = state["observed"].get(identity, {})
-            if fields["status"] != "proposed" or observed.get("status", "proposed") != "proposed":
+            if (target not in RFC_TRANSITIONS.get(fields["status"], ())
+                or not self._transitionable(fields["status"], observed.get("status", fields["status"]))):
                 if fields["status"] != "proposed" and observed.get("status", "proposed") == "proposed":
                     self._remember(state, identity, text)
-                    atomic_write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
-                raise RfcError("Solo se permiten transiciones desde proposed.")
+                    records.save(identity)
+                raise RfcError("Transición no permitida desde el estado actual o registrado.")
             successor = None
             if target == "superseded":
                 declared = fields["superseded_by"].strip()
@@ -269,7 +286,9 @@ class RfcController:
                     raise RfcError("superseded requiere una RFC sucesora en superseded_by.")
                 if successor == identity or (declared and declared != successor):
                     raise RfcError("La sucesora no puede ser la propia RFC ni contradecir la asignada.")
-                _, _, replacement = self._document(path, successor)
+                _, replacement_text, replacement = self._document(path, successor)
+                if successor_content is not None and successor_content != replacement_text:
+                    raise RfcError("El archivo seleccionado no coincide con la sucesora registrada en el proyecto.")
                 if replacement["status"] == "superseded" or replacement["supersedes"] != identity:
                     raise RfcError("La sucesora debe estar vigente y declarar supersedes hacia esta RFC.")
                 if state["observed"].get(successor, {}).get("status") == "superseded":
@@ -280,15 +299,15 @@ class RfcController:
             text = self._set_metadata(text, "status", target)
             atomic_write(destination, text)
             self._remember(state, identity, text)
-            self._event(state, identity, actor, "proposed", target, successor)
-            atomic_write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+            self._event(state, identity, actor, fields["status"], target, successor)
+            records.save(identity)
         return RfcResult(identity, destination, text)
 
     def update(self, project, identity, *, fields=None, sections=None):
         """Completa campos o secciones, sin transiciones ni cambios de identidad."""
         if not re.fullmatch(r"RFC-[A-Z]+[0-9]{5}", identity):
             raise RfcError("Identificador RFC inválido.")
-        with self._storage(project) as (path, state, state_path, manifest, manifest_path):
+        with self._storage(project) as (path, state, records, manifest, manifest_path):
             candidates = list((path / "rfcs").glob(f"{identity} — *.md"))
             if len(candidates) != 1 or candidates[0].is_symlink():
                 raise RfcError("Debe existir exactamente un documento RFC regular.")
@@ -301,10 +320,10 @@ class RfcController:
             if current != "proposed" or observed.get("status", "proposed") != "proposed":
                 if current in RFC_STATUSES and current != "proposed":
                     self._remember(state, identity, text)
-                atomic_write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+                records.save(identity)
                 raise RfcError("Solo puede editarse una RFC en proposed; la RFC está bloqueada.")
             updated = self._fill(text, fields or {}, sections or {})
             atomic_write(destination, updated)
             self._remember(state, identity, updated)
-            atomic_write(state_path, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
+            records.save(identity)
         return RfcResult(identity, destination, updated)

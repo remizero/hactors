@@ -64,7 +64,7 @@ def register(subparsers):
             parser.add_argument("--title", required=True)
             parser.add_argument("--actor", choices=("agent", "human"), default="agent")
             parser.add_argument("--status", choices=("proposed", "draft", "approved"), default="proposed")
-            parser.add_argument("--supersedes", help="Identidad de la RFC proposed que esta propuesta sustituirá.")
+            parser.add_argument("--supersedes", help="Identidad de la RFC proposed o draft que esta propuesta sustituirá.")
         else:
             parser.add_argument("--rfc", required=True, help="Identificador, sin título ni extensión.")
         parser.set_defaults(handler=handler)
