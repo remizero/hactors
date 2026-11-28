@@ -23,3 +23,6 @@
 [x] Recrear el entorno del viewer, documentar el arranque y verificar su funcionamiento aislado de v1.
 [x] Enlazar los totales del viewer con listados centrales extensibles de proyectos, RFC e inconsistencias.
 [x] Consolidar progresivamente los cambios de instancias, proyectos y viewer en commits de v2.
+[x] Actualizar la normativa RFC con orígenes humanos y agentes, draft y transiciones humanas permitidas.
+[x] Implementar creación según actor y transition-rfc con validación estructural y de sustitución, sin modificar el viewer.
+[x] Verificar estados y sustituciones, actualizar la guía CLI y crear el commit exclusivamente en v2.

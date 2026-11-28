@@ -10,6 +10,7 @@ comparten controladores de aplicación reutilizables por el futuro viewer.
 - [create-project](#create-project).
 - [create-rfc](#create-rfc).
 - [update-rfc](#update-rfc).
+- [transition-rfc](#transition-rfc).
 - [Opciones de contenido](#opciones-de-contenido).
 - [Controlador reutilizable](#controlador-reutilizable).
 - [Persistencia y límites](#persistencia-y-límites).
@@ -108,6 +109,11 @@ Opciones:
 - `--type TIPO`: obligatorio; uno de los
   [tipos admitidos](../specs/ARTIFACTS.md#tipos-de-rfc).
 - `--title TEXTO`: obligatorio; título que se incorpora al nombre y encabezado.
+- `--actor agent|human`: actor declarado; `agent` por defecto.
+- `--status ESTADO`: estado inicial; `proposed` por defecto. Los valores por
+  actor se definen en [RFC.md](../specs/RFC.md#ciclo-de-vida).
+- `--supersedes IDENTIFICADOR`: opcional; referencia a una RFC existente en
+  `proposed`, estructuralmente válida y sin sucesora asignada.
 - Las [opciones de contenido](#opciones-de-contenido) son opcionales.
 
 Ejemplo mínimo, desde la raíz con el entorno activado:
@@ -115,6 +121,16 @@ Ejemplo mínimo, desde la raíz con el entorno activado:
 ```bash
 hactors create-rfc --project cosa --type IM --title "Servidor de inferencia"
 ```
+
+Creación humana con estado inicial explícito:
+
+```bash
+hactors create-rfc --project cosa --type IM --title "Especificación revisada" \
+  --actor human --status draft
+```
+
+`--actor human --status approved` registra una creación ya aprobada por el
+humano; la CLI no evalúa si el contenido es suficiente ni toma esa decisión.
 
 Ejemplo con contenido inicial:
 
@@ -154,6 +170,52 @@ hactors update-rfc --project cosa --rfc RFC-IM00001 \
 El último ejemplo requiere un archivo `arquitectura.md` con el contenido de la
 sección. Las rutas de entrada se interpretan desde el directorio actual.
 
+## transition-rfc
+
+Registra una de las [transiciones permitidas](../specs/RFC.md#ciclo-de-vida).
+La RFC debe existir en el proyecto y satisfacer la estructura de la plantilla:
+identidad, encabezado, metadata completa, tipo, fecha y secciones en su orden.
+La misma comprobación se aplica a documentos incorporados manualmente.
+
+Opciones:
+
+- `--project NOMBRE`: obligatorio; proyecto existente.
+- `--rfc IDENTIFICADOR`: obligatorio; identidad de la RFC.
+- `--to draft|approved|superseded`: obligatorio; estado solicitado.
+- `--actor human|agent`: obligatorio; solo se admite `human` para transicionar.
+- `--superseded-by IDENTIFICADOR`: opcional, exclusivo de `--to superseded`;
+  asigna la sucesora antes de fijar el estado en la misma escritura del documento.
+
+Ejemplos alternativos sobre una RFC que siga en `proposed`:
+
+```bash
+hactors transition-rfc --project cosa --rfc RFC-IM00001 --to draft --actor human
+hactors transition-rfc --project cosa --rfc RFC-IM00001 --to approved --actor human
+```
+
+No se ejecutan consecutivamente: después de la primera transición ya no se
+cumple su condición de origen. Para sustituir otra RFC aún en `proposed`:
+
+```bash
+hactors create-rfc --project cosa --type IM --title "Propuesta sucesora" \
+  --supersedes RFC-IM00002
+hactors transition-rfc --project cosa --rfc RFC-IM00002 \
+  --to superseded --superseded-by RFC-IM00003 --actor human
+```
+
+El último ejemplo supone que la creación asignó `RFC-IM00003`; debe usarse la
+identidad que realmente devuelva. Si `superseded_by` ya está asignado en la RFC,
+puede omitirse la opción. Una referencia vacía, `null`, inexistente, ambigua,
+a la propia RFC o a una sucesora inválida se rechaza. La coherencia del enlace
+inverso se rige por [RFC.md](../specs/RFC.md#sustitución); no se modifica la sucesora.
+Los contadores no se consumen al transicionar.
+
+El estado observado y el historial de creación/transiciones se registran en
+`.hactors/rfc-state.json`, con actor declarado, fecha UTC, origen y destino.
+`--actor` no autentica a quien invoca la CLI: un agente podría falsear esa
+declaración. El control de identidad del operador sigue sin implementarse.
+No se modifica el viewer ni se incorporan operaciones web de transición.
+
 ## Opciones de contenido
 
 Compartidas por `create-rfc` y `update-rfc`:
@@ -184,7 +246,8 @@ entrada opcional, el artefacto persistido sigue siendo Markdown puro:
 Los campos y secciones de línea de comandos prevalecen sobre los del JSON.
 No se admite definir una misma sección mediante texto o JSON y también mediante
 `--section-file`. Las claves desconocidas y los campos `status`, `type`,
-`supersedes` y `superseded_by` se rechazan; se reservan para operaciones específicas.
+`supersedes` y `superseded_by` se rechazan en `--field` o `--data`; se utilizan
+las opciones específicas de creación y transición.
 Los valores de metadata deben ser texto de una línea, también en el JSON.
 El contenido de sección puede contener subsecciones `###`, pero no encabezados
 `#` o `##`, que modificarían la estructura del documento.
@@ -213,7 +276,7 @@ Se crea `projects/<proyecto>/rfcs/` si es necesario. La creación implícita de
 proyectos por `create-rfc` utiliza la misma inicialización que
 [create-project](#create-project). Los proyectos ya existentes no se reorganizan.
 El manifiesto es la única fuente de los contadores. El registro operativo
-`.hactors/rfc-state.json` del proyecto conserva únicamente identidades observadas;
+`.hactors/rfc-state.json` conserva estados observados e historial de operaciones;
 `rfc.lock` coordina escritores cooperantes en el mismo sistema de archivos.
 Los huecos tras una reserva fallida se conservan y los documentos existentes
 se examinan antes de asignar la siguiente identidad. Debe preservarse el registro
@@ -223,7 +286,7 @@ contadores en el JSON, se migran al manifiesto conservando el mayor valor antes
 de retirar la copia anterior, bajo el mismo bloqueo. No deben ejecutarse versiones
 antiguas de la CLI contra el almacenamiento migrado.
 
-Se rechazan cambios de estado, tipo y sustitución mediante estos comandos.
+`update-rfc` no permite cambios de estado, tipo ni sustitución.
 Se rechazan actualizaciones de RFC cuyo estado actual sea terminal y se recuerda
 ese estado para detectar una reversión posterior al observarla de nuevo.
 Esto no acredita una revisión de confianza: editar simultáneamente documentos y
@@ -231,9 +294,10 @@ registro o revertir un estado antes de observarlo requiere el control histórico
 de CLI/CI previsto en [RFC.md](../specs/RFC.md#comprobación-de-inmutabilidad),
 todavía no implementado. El bloqueo tampoco coordina editores externos.
 
-Crear una RFC produce un borrador, no comprueba su suficiencia ni lo aprueba.
-Los campos y secciones vacíos se conservan; no se inventan requisitos ni resultados.
-Las sustituciones y transiciones tendrán operaciones específicas posteriores.
+La creación por defecto produce una propuesta; los estados iniciales alternativos
+requieren la declaración humana descrita en [create-rfc](#create-rfc).
+Los campos y secciones vacíos se conservan; la CLI no comprueba suficiencia
+semántica ni inventa requisitos o resultados.
 
 ## Verificación
 

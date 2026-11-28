@@ -3,7 +3,7 @@
 from pathlib import Path
 import re
 
-from .controller import metadata
+from .controller import RFC_STATUSES, metadata
 from .project import ProjectController
 from .storage import project_path
 
@@ -35,7 +35,7 @@ class QueryController:
                     if not text.startswith(f"# {file.stem}\n"):
                         raise ValueError("El encabezado no coincide con el nombre de la RFC.")
                     fields = metadata(text)
-                    if fields.get("status") not in {"proposed", "approved", "superseded"}:
+                    if fields.get("status") not in RFC_STATUSES:
                         raise ValueError("Estado RFC no reconocido.")
                     row["rfcs"].append({"id": match[1], "title": match[2],
                                         "status": fields["status"], "metadata": fields,

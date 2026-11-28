@@ -45,11 +45,19 @@ del funcionamiento de HACTORS; estas pertenecen a su normativa o documentación.
 
 ## Ciclo de vida
 
-La RFC se crea en `proposed`, estado en el que puede editarse.
-Las únicas transiciones permitidas son:
+Una RFC creada por un agente comienza en `proposed`.
+Una RFC aportada por un humano, manualmente o mediante CLI o interfaz web,
+puede comenzar en `proposed`, `draft` o `approved`.
+Los documentos externos deben satisfacer la misma estructura normativa.
+La edición de contenido mediante los comandos actuales se limita a `proposed`.
+Las únicas transiciones permitidas son de actor `human`:
 
+- `proposed → draft`.
 - `proposed → approved`.
 - `proposed → superseded`.
+
+No se definen todavía transiciones de salida ni operaciones de edición para
+`draft`. Declarar un actor no acredita por sí solo la identidad del operador.
 
 `approved` y `superseded` son terminales: desde ellos no se permite modificar
 el cuerpo, la metadata, la identidad ni eliminar el documento.
