@@ -4,7 +4,7 @@
 
 - **type:** IM
 - **scope:** Primer ciclo de desarrollo trazable de HACTORS v2 y viewer local.
-- **status:** proposed
+- **status:** draft
 - **date:** 2026-11-27
 - **proposed_by:** Codex
 - **origin:** Solicitud del usuario de desarrollar HACTORS v2 mediante su propio sistema.
