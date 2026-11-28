@@ -4,7 +4,9 @@
 
 El viewer reutiliza Success y la configuración declarativa del viewer de v1.
 Su adaptador utiliza `QueryController`, en el paquete de la CLI de v2, para
-consultar proyectos, manifiestos y RFC sin escribir datos.
+consultar proyectos, manifiestos y RFC sin escribir datos. Las transiciones
+solicitadas desde el panel de operaciones utilizan `RfcController`, compartido
+con la CLI.
 No necesita importar el paquete CLI de v1 ni cargar su estado activo.
 
 ## Instalación y configuración
@@ -68,10 +70,42 @@ La selección es propia de la URL; no modifica un proyecto activo global.
 Las referencias locales del Markdown se muestran tal como fueron escritas:
 la navegación web hacia documentación normativa enlazada aún no está adaptada.
 
-Esta importación no incorpora operaciones de escritura ni navegación de
-ejecuciones. La aplicación registra únicamente GET; el antiguo POST de
-activación de proyecto devuelve 405. Las funciones adicionales necesitan
-operaciones de controlador y contratos de datos de v2.
+La navegación de ejecuciones sigue pendiente. El antiguo POST de activación
+de proyecto no se conserva; el POST actual solo tramita transiciones RFC.
+
+## Operaciones de una RFC
+
+Al abrir un documento, el panel derecho consulta las transiciones disponibles
+mediante `RfcController.transition_options`. El estado se extrae del Markdown;
+no se mantiene una copia editable en YAML o JSON para decidir las operaciones.
+La conversión a HTML se utiliza solo para la presentación del contenido.
+Las reglas de estados se definen en [RFC.md](../specs/RFC.md#ciclo-de-vida).
+La comprobación del estado previamente observado lee el registro individual
+de esa RFC, cuya ubicación define
+[NOMENCLATURE.md](../specs/NOMENCLATURE.md#registros-de-control-rfc).
+La migración desde el registro global se describe en
+[CLI.md](CLI.md#persistencia-y-límites).
+
+Esta separación no cambia aún el barrido de proyectos y documentos del modelo
+de lectura para los totales y listados. La paginación y los índices derivados
+quedan pendientes; no deben confundirse con el registro de control individual.
+
+Los botones envían una solicitud explícita de actor humano. El servidor vuelve
+a validar la RFC, su estado y el registro persistido antes de realizar la operación.
+El formulario lleva una marca de sesión y la revisión del documento mostrado:
+si la RFC cambia entre la lectura y la aceptación, la solicitud se rechaza.
+Estas marcas no constituyen autenticación del operador.
+
+«Sustituir RFC…» abre un segundo paso con un selector de archivo `.md`, un
+botón de aceptación y un enlace para cancelar. Seleccionar o cancelar no cambia
+el estado. El archivo seleccionado debe corresponder a una RFC ya incorporada
+al mismo proyecto, coincidir con su contenido persistido y satisfacer
+[las reglas de sustitución](../specs/RFC.md#sustitución).
+La selección no importa ni modifica la RFC sucesora. Se admite un máximo de 1 MiB.
+Al aceptar se asigna la referencia y se fija el estado en la misma operación.
+
+Una operación satisfactoria redirige al documento y muestra su resultado;
+los rechazos mantienen el documento sin cambios y muestran el motivo.
 
 ## Organización
 

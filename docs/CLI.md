@@ -113,7 +113,7 @@ Opciones:
 - `--status ESTADO`: estado inicial; `proposed` por defecto. Los valores por
   actor se definen en [RFC.md](../specs/RFC.md#ciclo-de-vida).
 - `--supersedes IDENTIFICADOR`: opcional; referencia a una RFC existente en
-  `proposed`, estructuralmente válida y sin sucesora asignada.
+  `proposed` o `draft`, estructuralmente válida y sin sucesora asignada.
 - Las [opciones de contenido](#opciones-de-contenido) son opcionales.
 
 Ejemplo mínimo, desde la raíz con el entorno activado:
@@ -186,15 +186,16 @@ Opciones:
 - `--superseded-by IDENTIFICADOR`: opcional, exclusivo de `--to superseded`;
   asigna la sucesora antes de fijar el estado en la misma escritura del documento.
 
-Ejemplos alternativos sobre una RFC que siga en `proposed`:
+Ejemplo de avance de una RFC desde `proposed` hasta su aprobación:
 
 ```bash
 hactors transition-rfc --project cosa --rfc RFC-IM00001 --to draft --actor human
 hactors transition-rfc --project cosa --rfc RFC-IM00001 --to approved --actor human
 ```
 
-No se ejecutan consecutivamente: después de la primera transición ya no se
-cumple su condición de origen. Para sustituir otra RFC aún en `proposed`:
+Ambas transiciones pueden ejecutarse consecutivamente; también se permite
+aprobar directamente desde `proposed`. Para sustituir otra RFC en `proposed`
+o `draft`:
 
 ```bash
 hactors create-rfc --project cosa --type IM --title "Propuesta sucesora" \
@@ -210,11 +211,13 @@ a la propia RFC o a una sucesora inválida se rechaza. La coherencia del enlace
 inverso se rige por [RFC.md](../specs/RFC.md#sustitución); no se modifica la sucesora.
 Los contadores no se consumen al transicionar.
 
-El estado observado y el historial de creación/transiciones se registran en
-`.hactors/rfc-state.json`, con actor declarado, fecha UTC, origen y destino.
+El estado observado y el historial se conservan en el
+[registro de control de la RFC](../specs/RFC.md#registro-de-control), con actor
+declarado, fecha UTC, origen y destino en cada operación registrada.
 `--actor` no autentica a quien invoca la CLI: un agente podría falsear esa
 declaración. El control de identidad del operador sigue sin implementarse.
-No se modifica el viewer ni se incorporan operaciones web de transición.
+Las operaciones web reutilizan este controlador; véase
+[VIEWER.md](VIEWER.md#operaciones-de-una-rfc).
 
 ## Opciones de contenido
 
@@ -275,16 +278,32 @@ Recibe `RfcResult` (identidad, ruta y contenido); los errores de dominio usan
 Se crea `projects/<proyecto>/rfcs/` si es necesario. La creación implícita de
 proyectos por `create-rfc` utiliza la misma inicialización que
 [create-project](#create-project). Los proyectos ya existentes no se reorganizan.
-El manifiesto es la única fuente de los contadores. El registro operativo
-`.hactors/rfc-state.json` conserva estados observados e historial de operaciones;
-`rfc.lock` coordina escritores cooperantes en el mismo sistema de archivos.
+El manifiesto es la única fuente de los contadores. Cada RFC tiene un registro
+individual conforme a [NOMENCLATURE.md](../specs/NOMENCLATURE.md#registros-de-control-rfc).
+Las operaciones cargan únicamente los registros de la RFC y, si corresponde,
+su antecedente o sucesora. `rfc.lock` sigue coordinando los escritores del
+proyecto para proteger los contadores y las operaciones relacionadas.
 Los huecos tras una reserva fallida se conservan y los documentos existentes
-se examinan antes de asignar la siguiente identidad. Debe preservarse el registro
+se examinan antes de asignar la siguiente identidad. Deben preservarse los registros
 al trasladar el proyecto junto con `project.yaml`; los contadores no se pueden
-reconstruir desde archivos eliminados. Si se encuentra el formato anterior con
-contadores en el JSON, se migran al manifiesto conservando el mayor valor antes
-de retirar la copia anterior, bajo el mismo bloqueo. No deben ejecutarse versiones
-antiguas de la CLI contra el almacenamiento migrado.
+reconstruir desde archivos eliminados.
+
+El antiguo `.hactors/rfc-state.json` se migra bajo bloqueo a los archivos
+individuales, conservando estados, hashes e historial. Los contadores antiguos,
+si existen, pasan a `project.yaml` conservando el mayor valor. Solo se retira
+el archivo global después de verificar los registros persistidos; una migración
+interrumpida se puede reanudar y un conflicto se rechaza sin sobrescribirlo.
+Las operaciones de escritura migran automáticamente si encuentran el formato
+anterior. Para migrar antes de abrir el viewer, desde la raíz con el entorno
+de la CLI activado:
+
+```bash
+python -c 'from hactors_cli import RfcController; RfcController(".").migrate_records("hactors")'
+```
+
+La consulta de operaciones es de solo lectura: si encuentra el registro global
+solicita esa migración, en lugar de leerlo completo o migrarlo durante un GET.
+No deben ejecutarse versiones antiguas de la CLI contra los registros migrados.
 
 `update-rfc` no permite cambios de estado, tipo ni sustitución.
 Se rechazan actualizaciones de RFC cuyo estado actual sea terminal y se recuerda

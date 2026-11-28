@@ -26,3 +26,8 @@
 [x] Actualizar la normativa RFC con orígenes humanos y agentes, draft y transiciones humanas permitidas.
 [x] Implementar creación según actor y transition-rfc con validación estructural y de sustitución, sin modificar el viewer.
 [x] Verificar estados y sustituciones, actualizar la guía CLI y crear el commit exclusivamente en v2.
+[x] Mostrar y ejecutar transiciones RFC desde el viewer con selección de sucesora y validación compartida.
+[x] Permitir draft → approved y draft → superseded en la normativa, CLI y operaciones del viewer.
+[x] Separar el control RFC en registros individuales con migración segura del estado e historial existentes.
+[x] Adaptar y verificar CLI y viewer con acceso directo a cada registro y documentar su asociación.
+[x] Consolidar en commits separados la normativa, CLI, registro del proyecto, operaciones web y documentación.
