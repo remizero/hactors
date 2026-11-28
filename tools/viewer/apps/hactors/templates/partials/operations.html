@@ -1,9 +1,39 @@
 <aside class="col-side">
   <h2>Operaciones</h2>
   <section class="panel">
-    <p>Esta primera adaptación permite consultar proyectos y RFC.</p>
-    <p>Para crear o completar documentos utiliza la CLI:</p>
-    <p><code>hactors --help</code></p>
-    <p>Las operaciones de escritura y la navegación de ejecuciones se incorporarán conforme a sus contratos de v2.</p>
+    {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+    {% if data.operation_error %}<p class="broken" role="alert">{{ data.operation_error }}</p>{% endif %}
+    {% if data.document and not data.listing %}
+      <p><code>{{ data.document.id }}</code> · <span class="badge">{{ data.document.status }}</span></p>
+      {% if data.operations.targets %}
+        {% if data.operations.selecting_successor and 'superseded' in data.operations.targets %}
+          <h3>Seleccionar RFC sucesora</h3>
+          <p>El archivo debe corresponder a una RFC ya registrada en este proyecto y declarar que sustituye a esta RFC.</p>
+          <form method="post" enctype="multipart/form-data" action="{{ url_for(request.endpoint, proyecto=data.selected.name, documento=data.document.id) }}">
+            <input type="hidden" name="csrf" value="{{ session.get('rfc_csrf', '') }}">
+            <input type="hidden" name="revision" value="{{ data.operations.revision }}">
+            <input type="hidden" name="target" value="superseded">
+            <label for="successor-file">Archivo de la RFC sucesora</label>
+            <input id="successor-file" name="successor_file" type="file" accept=".md,text/markdown" required>
+            <button class="opbtn" type="submit">Aceptar sustitución</button>
+          </form>
+          <a href="{{ url_for(request.endpoint, proyecto=data.selected.name, documento=data.document.id) }}">Cancelar</a>
+        {% else %}
+          <p>Transiciones humanas disponibles:</p>
+          <form method="post" action="{{ url_for(request.endpoint, proyecto=data.selected.name, documento=data.document.id) }}">
+            <input type="hidden" name="csrf" value="{{ session.get('rfc_csrf', '') }}">
+            <input type="hidden" name="revision" value="{{ data.operations.revision }}">
+            {% if 'draft' in data.operations.targets %}<button class="opbtn" type="submit" name="target" value="draft">Pasar a draft</button>{% endif %}
+            {% if 'approved' in data.operations.targets %}<button class="opbtn" type="submit" name="target" value="approved">Aprobar RFC</button>{% endif %}
+          </form>
+          {% if 'superseded' in data.operations.targets %}
+          <a class="opbtn" href="{{ url_for(request.endpoint, proyecto=data.selected.name, documento=data.document.id, operacion='superseded') }}">Sustituir RFC…</a>
+          {% endif %}
+        {% endif %}
+      {% else %}<p>{{ data.operations.reason }}</p>{% endif %}
+    {% else %}
+      <p>Selecciona una RFC para consultar sus operaciones disponibles.</p>
+      <p><code>hactors --help</code></p>
+    {% endif %}
   </section>
 </aside>

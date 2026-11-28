@@ -25,7 +25,7 @@ class ViewerTests(unittest.TestCase):
         self.assertNotIn("workflow_run", page)
 
     def test_post_is_not_a_legacy_write(self):
-        self.assertEqual(self.client.post("/", data={"proyecto": "hactors"}).status_code, 405)
+        self.assertEqual(self.client.post("/", data={"proyecto": "hactors"}).status_code, 400)
 
     def test_missing_selection_is_explicit(self):
         page = self.client.get("/?proyecto=missing").get_data(as_text=True)

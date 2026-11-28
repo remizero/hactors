@@ -1,5 +1,6 @@
 
     .total-link { display: block; color: var(--text); text-decoration: none; }
+    input[type="file"] { display: block; width: 100%; margin: .8rem 0; font-size: .8rem; }
     .total-link:hover, .total-link.is-selected { border-color: var(--accent); }
     .total-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     .collection-list { margin: 0; padding-left: 1.2rem; overflow-wrap: anywhere; }
