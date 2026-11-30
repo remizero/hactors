@@ -21,7 +21,7 @@ La participación en las ejecuciones corresponde a
 - INV: [propiedad que debe preservarse](INVARIANT.md#definición-y-finalidad).
 - TASK: trabajo solicitado y especificación a la que responde.
 - PLAN: organización del trabajo y sus dependencias.
-- ACT: unidad concreta de trabajo y su resultado.
+- ACT: [realización del trabajo y resultado operativo](ACTION.md#definición-y-finalidad).
 - ADR: registro de una decisión y su justificación.
 - HRN: receta reproducible del harness que debe construirse.
 - EVD: registro de lo que ocurrió realmente y del soporte que lo acredita.

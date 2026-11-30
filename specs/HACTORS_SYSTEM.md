@@ -66,13 +66,11 @@ La materialización de G, REQ y AC se define en [GOAL.md](GOAL.md),
 con reglas comunes en [EVALUATION.md](EVALUATION.md).
 La aplicación de INV se rige por
 [INVARIANT.md](INVARIANT.md#aplicación-y-evaluación-por-ejecución).
-Los ACT de la RFC dan origen durante la ejecución a artefactos
-vinculados a sus elementos de origen. Estos conservan la referencia a la
-definición aprobada y registran la información propia de esa ejecución.
+El registro del trabajo de ACT se define en [ACTION.md](ACTION.md).
 
 Los artefactos residen en sus directorios de proyecto; la instancia los
 relaciona conforme a [FUNDATIONS.md, norma 1](FUNDATIONS.md#norma-1).
-La ubicación de G, REQ y AC se define en
+La ubicación de G, REQ, AC y ACT se define en
 [NOMENCLATURE.md](NOMENCLATURE.md#elementos-internos).
 La ubicación de los demás artefactos requiere su normativa específica.
 

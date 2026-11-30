@@ -74,6 +74,7 @@ define y el elemento, sin ambigüedad. Un identificador local no implica
 una identidad independiente dentro de todo el proyecto.
 Para G se aplican las reglas de [objetivos en ejecución](#objetivos-en-ejecución).
 Para REQ y AC, las de [requerimientos y criterios](#requerimientos-y-criterios-en-ejecución).
+Para ACT, las de [acciones en ejecución](#acciones-en-ejecución).
 Una evaluación debe poder referenciarse mediante proyecto, RFC, ejecución y
 elemento local; el identificador local por sí solo no identifica una evaluación única.
 La serialización de la referencia completa y las demás familias quedan por definir.
@@ -99,6 +100,14 @@ para AC, en la misma ejecución. Se aplican las
 [referencias de elementos internos](#elementos-internos).
 El contenido se define en [REQUIREMENT.md](REQUIREMENT.md#identidad-y-estructura)
 y [ACCEPTANCE_CRITERION.md](ACCEPTANCE_CRITERION.md#identidad-y-estructura).
+
+### Acciones en ejecución
+
+ACT conserva el identificador de su acción de origen, sin reservar un correlativo
+de proyecto. Su archivo es `<identificador-local>.yaml`, sin descripción,
+dentro de `actions/` de su ejecución. La referencia completa identifica proyecto,
+RFC, ejecución y ACT; el identificador local por sí solo no es único.
+El contenido se define en [ACTION.md](ACTION.md#identidad-y-estructura).
 
 ## Descripciones
 

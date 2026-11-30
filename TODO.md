@@ -40,3 +40,5 @@
 [x] Definir INV con fuentes normativas, pertenencia, catálogo común, aplicabilidad y vigencia.
 [x] Integrar INV en la normativa existente y verificar coherencia, enlaces y límite de líneas.
 [x] Excluir projects/ de Git y retirar su contenido del índice conservando los archivos locales.
+[x] Definir ACT y sus plantillas con ciclo de vida, historial y procedencia retrospectiva.
+[x] Integrar ACT en la normativa y verificar plantillas, enlaces y límites de líneas.
