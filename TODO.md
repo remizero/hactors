@@ -50,3 +50,6 @@
 [x] Adaptar y verificar la CLI y su documentación para componer las secciones de RFC.
 [x] Definir actores, etiquetas, elegibilidad y responsabilidades en specs/ACTORS.md.
 [x] Integrar actores en la normativa existente y verificar coherencia, enlaces y límites de líneas.
+[x] Normar RISK con pertenencia al proyecto, revisiones, valoración contextual e historial con fecha y hora.
+[x] Crear las plantillas YAML de RISK e integrar identidad, referencias y condiciones de inclusión en RFC.
+[x] Verificar coherencia, plantillas, enlaces y límite de líneas de la normativa de RISK.

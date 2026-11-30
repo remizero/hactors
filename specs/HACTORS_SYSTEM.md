@@ -69,6 +69,8 @@ con reglas comunes en [EVALUATION.md](artefacts/EVALUATION.md).
 La aplicación de INV se rige por
 [INVARIANT.md](artefacts/INVARIANT.md#aplicación-y-evaluación-por-ejecución).
 El registro del trabajo de ACT se define en [ACTION.md](artefacts/ACTION.md).
+El seguimiento de riesgos del proyecto, independiente del cierre de las RFC,
+se define en [RISK.md](artefacts/RISK.md).
 
 Los artefactos residen en sus directorios de proyecto; la instancia los
 relaciona conforme a [FUNDATIONS.md, norma 1](FUNDATIONS.md#norma-1).

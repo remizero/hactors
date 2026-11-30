@@ -70,6 +70,8 @@ Las normas e invariantes existentes se referencian, no se transcriben.
 Especificaciones aplicables no exige reproducir el índice normativo completo.
 Referencias no repite sus entradas. La motivación o los objetivos expresan
 los beneficios pertinentes, sin imponer un bloque Beneficios ni categorías de IA.
+Los riesgos con seguimiento propio se referencian conforme a [RISK.md](RISK.md);
+la RFC declara su intervención sobre ellos sin copiar sus definiciones.
 Se aplica [FUNDATIONS.md](../FUNDATIONS.md#norma-1).
 
 ## Evolución de la estructura

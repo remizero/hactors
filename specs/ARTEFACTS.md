@@ -19,6 +19,7 @@ La participación en las ejecuciones corresponde a
 - REQ: [evaluación de un requerimiento](artefacts/REQUIREMENT.md#definición-y-finalidad).
 - AC: [condición y evaluación de aceptación](artefacts/ACCEPTANCE_CRITERION.md#definición-y-finalidad).
 - INV: [propiedad que debe preservarse](artefacts/INVARIANT.md#definición-y-finalidad).
+- RISK: [riesgo y valoraciones del proyecto](artefacts/RISK.md#definición-y-finalidad).
 - TASK: trabajo solicitado y especificación a la que responde.
 - PLAN: organización del trabajo y sus dependencias.
 - ACT: [realización del trabajo y resultado operativo](artefacts/ACTION.md#definición-y-finalidad).

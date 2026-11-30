@@ -34,7 +34,8 @@ Su patrón es `RFC-TIPOnnnnn — Descripción corta.md`.
 El identificador y el título se declaran en el encabezado principal de la RFC.
 
 La existencia de un tipo para RFC no lo habilita automáticamente para otra
-familia. Las combinaciones de las demás familias quedan por especificar.
+familia. RISK se rige por [riesgos del proyecto](#riesgos-del-proyecto);
+las combinaciones restantes quedan por especificar.
 
 ## Correlativos
 
@@ -75,7 +76,7 @@ una identidad independiente dentro de todo el proyecto.
 Para G se aplican las reglas de [objetivos en ejecución](#objetivos-en-ejecución).
 Para REQ y AC, las de [requerimientos y criterios](#requerimientos-y-criterios-en-ejecución).
 Para ACT, las de [acciones en ejecución](#acciones-en-ejecución).
-Una evaluación debe poder referenciarse mediante proyecto, RFC, ejecución y
+Una evaluación de G, REQ o AC se referencia mediante proyecto, RFC, ejecución y
 elemento local; el identificador local por sí solo no identifica una evaluación única.
 La serialización de la referencia completa y las demás familias quedan por definir.
 Su propiedad dentro de una RFC se define en [RFC.md](artefacts/RFC.md#contenido).
@@ -108,6 +109,13 @@ de proyecto. Su archivo es `<identificador-local>.yaml`, sin descripción,
 dentro de `actions/` de su ejecución. La referencia completa identifica proyecto,
 RFC, ejecución y ACT; el identificador local por sí solo no es único.
 El contenido se define en [ACTION.md](artefacts/ACTION.md#identidad-y-estructura).
+
+## Riesgos del proyecto
+
+RISK se identifica como `RISK-nnnnn`, sin tipo, con correlativo del proyecto.
+Su archivo es `projects/<proyecto>/risks/RISK-nnnnn.yaml`, sin descripción.
+No pertenece a una instancia RFC. Se aplican los [correlativos](#correlativos).
+El contenido se define en [RISK.md](artefacts/RISK.md#identidad-y-estructura).
 
 ## Descripciones
 

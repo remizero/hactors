@@ -1,0 +1,19 @@
+kind: ''
+definition: null
+context: null
+execution: null
+occurred_at: null
+recorded_at: ''
+actor:
+  type: ''
+  id: ''
+recorded_by:
+  type: ''
+  id: ''
+reason: ''
+support: []
+valuation: null
+selected_assessment: null
+state: null
+superseded_by: null
+corrects: null
