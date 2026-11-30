@@ -53,7 +53,8 @@ Las combinaciones admitidas son:
 
 El primer ciclo avanza de la combinación inicial a la evaluación en curso y de
 esta a una combinación final. Los dos campos se actualizan conjuntamente.
-Las actualizaciones admiten `[actor: human | agent]`, con justificación y soporte.
+Las actualizaciones admiten `[actor: human | agent]`, conforme a
+[ACTORS.md](../ACTORS.md), con justificación y soporte.
 Terminar la evaluación no exige un resultado favorable.
 
 ## Reevaluación y conservación
@@ -72,7 +73,8 @@ fuera del alcance aprobado requieren otra RFC que referencie los antecedentes.
 
 Registrar una evaluación no autoriza la acción siguiente. Cuando el proceso exija
 permiso de avance, el agente puede registrar lo observado sin ejecutar esa acción.
-Estos permisos no alteran el [Lifecycle de RFC](RFC.md#ciclo-de-vida).
+Se aplica [ACTORS.md](../ACTORS.md#elegibilidad-y-autorización), sin alterar
+el [Lifecycle de RFC](RFC.md#ciclo-de-vida).
 El mecanismo condicional sigue pendiente; no se presume permiso por falta de
 representación de una autorización exigida.
 

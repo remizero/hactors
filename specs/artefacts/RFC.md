@@ -50,7 +50,8 @@ Una RFC aportada por un humano, manualmente o mediante CLI o interfaz web,
 puede comenzar en `proposed`, `draft` o `approved`.
 Los documentos externos deben satisfacer la misma estructura normativa.
 La edición de contenido mediante los comandos actuales se limita a `proposed`.
-Las únicas transiciones permitidas son de actor `human`:
+Las únicas transiciones permitidas son `[actor: human]`, conforme a
+[ACTORS.md](../ACTORS.md#elegibilidad-y-autorización):
 
 - `proposed → draft`.
 - `proposed → approved`.
@@ -59,7 +60,7 @@ Las únicas transiciones permitidas son de actor `human`:
 - `draft → superseded`.
 
 No se definen operaciones de edición de contenido para `draft` ni una vuelta
-a `proposed`. Declarar un actor no acredita por sí solo la identidad del operador.
+a `proposed`.
 
 `approved` y `superseded` son terminales: desde ellos no se permite modificar
 el cuerpo, la metadata, la identidad ni eliminar el documento.
@@ -88,7 +89,7 @@ Su conservación se rige por [ARTEFACTS.md](../ARTEFACTS.md#conservación).
 ## Comprobación de inmutabilidad
 
 La CLI debe rechazar operaciones que alteren una RFC previamente congelada.
-CI debe detectar modificaciones, eliminaciones y cambios de identidad de RFC
+[actor: ci] CI debe detectar modificaciones, eliminaciones y cambios de identidad de RFC
 congeladas, incluidas las ediciones realizadas fuera de la CLI.
 
 La comprobación compara con una revisión anterior de confianza; leer solamente

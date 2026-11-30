@@ -48,3 +48,5 @@
 [x] Definir el núcleo, las extensiones condicionadas y el orden de las secciones de RFC.
 [x] Reducir la plantilla RFC y añadir fragmentos de extensión sin instrucciones incrustadas.
 [x] Adaptar y verificar la CLI y su documentación para componer las secciones de RFC.
+[x] Definir actores, etiquetas, elegibilidad y responsabilidades en specs/ACTORS.md.
+[x] Integrar actores en la normativa existente y verificar coherencia, enlaces y límites de líneas.

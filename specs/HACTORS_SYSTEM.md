@@ -83,9 +83,8 @@ La estructura interna y los directorios adicionales se definen por separado.
 
 ## Actores y estándares
 
-El sistema distingue humanos, IA y herramientas, y debe diferenciar las acciones
-autónomas de las reservadas a un actor. La asignación concreta de permisos
-queda pendiente de su normativa; este documento no la presupone.
+Los actores, sus etiquetas y la distinción entre elegibilidad, autorización
+y herramientas de registro se definen en [ACTORS.md](ACTORS.md).
 
 Los estándares del proyecto deben estar versionados y cada ejecución debe
 permitir identificar las versiones aplicadas. Su almacenamiento y el mecanismo

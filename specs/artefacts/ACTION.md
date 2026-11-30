@@ -66,12 +66,14 @@ si no hay ninguna. Los campos superiores `status` y `result` son su proyección:
 se actualizan junto al evento, de forma atómica; no admiten edición independiente.
 Una discrepancia constituye una inconsistencia que debe notificarse.
 
-`recorded_by.type` admite `human`, `agent` o `tool`; `id` identifica al registrador.
-Las transiciones las decide un humano o agente; una herramienta puede persistirlas
-sin atribuirse esa decisión. `performed_by` identifica al actor de la operación
-o decisión, con la misma estructura, o es `null` si se desconoce.
-Las transiciones contemporáneas deben identificar al humano o agente decisor.
-Declarar un actor no demuestra su identidad ni le concede autorización.
+`recorded_by.type` admite los tipos de [ACTORS.md](../ACTORS.md#etiquetas)
+y `tool`; `id` identifica al registrador. Se aplica la distinción entre
+[actor y herramienta de registro](../ACTORS.md#actor-y-herramienta-de-registro).
+Las transiciones admiten `[actor: human | agent]`.
+`performed_by` identifica al ejecutor o decisor mediante `type` e `id`;
+`type` es un tipo de actor, no `tool`. Es `null` si se desconoce.
+Las transiciones contemporáneas deben identificar al decisor elegible.
+La admisión de `ci` como registrador no autoriza otras operaciones de ACT.
 Se aplica [EVALUATION.md, evaluación y autorización](EVALUATION.md#evaluación-y-autorización).
 
 Una corrección identifica en `corrects` la posición de un evento anterior
