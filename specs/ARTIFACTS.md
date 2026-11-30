@@ -15,6 +15,10 @@ La participación en las ejecuciones corresponde a
 ## Familias y propiedad de información
 
 - RFC: [definición y finalidad](RFC.md#definición-y-finalidad).
+- G: [evaluación de un objetivo en una ejecución](GOAL.md#definición-y-finalidad).
+- REQ: [evaluación de un requerimiento](REQUIREMENT.md#definición-y-finalidad).
+- AC: [condición y evaluación de aceptación](ACCEPTANCE_CRITERION.md#definición-y-finalidad).
+- INV: [propiedad que debe preservarse](INVARIANT.md#definición-y-finalidad).
 - TASK: trabajo solicitado y especificación a la que responde.
 - PLAN: organización del trabajo y sus dependencias.
 - ACT: unidad concreta de trabajo y su resultado.
@@ -23,10 +27,7 @@ La participación en las ejecuciones corresponde a
 - EVD: registro de lo que ocurrió realmente y del soporte que lo acredita.
 - FND: desviación o problema identificado y contexto de su observación.
 
-G, REQ, AC e INV identifican, respectivamente, objetivos, requerimientos,
-criterios de aceptación e invariantes. Su relación con ACT dentro de una RFC
-se define en [RFC.md](RFC.md#contenido); su materialización en una ejecución,
-en [HACTORS_SYSTEM.md](HACTORS_SYSTEM.md#inicio-y-desarrollo).
+Las reglas comunes de G, REQ y AC se definen en [EVALUATION.md](EVALUATION.md).
 
 ## Tipos de RFC
 

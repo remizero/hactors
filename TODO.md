@@ -31,3 +31,11 @@
 [x] Separar el control RFC en registros individuales con migración segura del estado e historial existentes.
 [x] Adaptar y verificar CLI y viewer con acceso directo a cada registro y documentar su asociación.
 [x] Consolidar en commits separados la normativa, CLI, registro del proyecto, operaciones web y documentación.
+[x] Definir G y su plantilla YAML con referencia de origen, integridad y estados de evaluación.
+[x] Integrar G en la normativa existente y verificar plantilla, referencias y límite de líneas.
+[x] Permitir a humanos y agentes actualizar la evaluación de G y distinguirla de la autorización de avance.
+[x] Centralizar las reglas comunes de referencia, integridad y evaluación de G, REQ y AC.
+[x] Definir REQ y AC con sus plantillas YAML, relaciones y condiciones de aceptación independientes de TEST.
+[x] Integrar la normativa nueva y verificar esquemas, referencias y límites de líneas.
+[x] Definir INV con fuentes normativas, pertenencia, catálogo común, aplicabilidad y vigencia.
+[x] Integrar INV en la normativa existente y verificar coherencia, enlaces y límite de líneas.

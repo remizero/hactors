@@ -9,7 +9,7 @@ elementos internos e instancias. Las familias y los tipos se definen en
 
 ## Artefactos
 
-El patrón general de nombre de archivo es:
+El patrón general de nombre de archivo para documentos Markdown es:
 
 ```text
 FAMILIA-[TIPO]nnnnn — Descripción corta.md
@@ -72,8 +72,33 @@ Su contenido se define en [RFC.md](RFC.md#registro-de-control).
 Una referencia a un elemento interno debe identificar el artefacto que lo
 define y el elemento, sin ambigüedad. Un identificador local no implica
 una identidad independiente dentro de todo el proyecto.
-La sintaxis de los identificadores locales y sus referencias queda por definir.
+Para G se aplican las reglas de [objetivos en ejecución](#objetivos-en-ejecución).
+Para REQ y AC, las de [requerimientos y criterios](#requerimientos-y-criterios-en-ejecución).
+Una evaluación debe poder referenciarse mediante proyecto, RFC, ejecución y
+elemento local; el identificador local por sí solo no identifica una evaluación única.
+La serialización de la referencia completa y las demás familias quedan por definir.
 Su propiedad dentro de una RFC se define en [RFC.md](RFC.md#contenido).
+La identidad de las INV y su catálogo queda pendiente conforme a
+[INVARIANT.md](INVARIANT.md#desarrollo-pendiente); no se les asigna aquí
+un correlativo de proyecto por figurar en una RFC.
+
+### Objetivos en ejecución
+
+G conserva el identificador del objetivo de origen en la RFC, sin reservar
+un correlativo de proyecto. Su archivo es `<identificador-local>.yaml`,
+sin descripción, dentro de `goals/` de su ejecución.
+Su ruta es `projects/<proyecto>/instances/<RFC>/execution_nnnnn/goals/<G>.yaml`.
+El contenido se define en [GOAL.md](GOAL.md#identidad-y-estructura).
+
+### Requerimientos y criterios en ejecución
+
+REQ y AC conservan el identificador de su elemento de origen en la RFC,
+sin reservar correlativos del proyecto. El archivo es `<identificador-local>.yaml`,
+sin descripción, dentro de `requirements/` para REQ y `acceptance_criteria/`
+para AC, en la misma ejecución. Se aplican las
+[referencias de elementos internos](#elementos-internos).
+El contenido se define en [REQUIREMENT.md](REQUIREMENT.md#identidad-y-estructura)
+y [ACCEPTANCE_CRITERION.md](ACCEPTANCE_CRITERION.md#identidad-y-estructura).
 
 ## Descripciones
 

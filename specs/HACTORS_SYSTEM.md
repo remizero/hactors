@@ -61,14 +61,20 @@ La solicitud no sustituye la aprobación exigida por el
 La propiedad de información de cada familia se define en
 [ARTIFACTS.md](ARTIFACTS.md#familias-y-propiedad-de-información).
 
-G, REQ, AC, INV y ACT de la RFC dan origen durante la ejecución a artefactos
+La materialización de G, REQ y AC se define en [GOAL.md](GOAL.md),
+[REQUIREMENT.md](REQUIREMENT.md) y [ACCEPTANCE_CRITERION.md](ACCEPTANCE_CRITERION.md),
+con reglas comunes en [EVALUATION.md](EVALUATION.md).
+La aplicación de INV se rige por
+[INVARIANT.md](INVARIANT.md#aplicación-y-evaluación-por-ejecución).
+Los ACT de la RFC dan origen durante la ejecución a artefactos
 vinculados a sus elementos de origen. Estos conservan la referencia a la
 definición aprobada y registran la información propia de esa ejecución.
 
 Los artefactos residen en sus directorios de proyecto; la instancia los
 relaciona conforme a [FUNDATIONS.md, norma 1](FUNDATIONS.md#norma-1).
-La ubicación de los artefactos de trabajo y resultados, en la raíz del proyecto
-o dentro de cada ejecución, queda pendiente de definición.
+La ubicación de G, REQ y AC se define en
+[NOMENCLATURE.md](NOMENCLATURE.md#elementos-internos).
+La ubicación de los demás artefactos requiere su normativa específica.
 
 ## Estructura inicial del proyecto
 

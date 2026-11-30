@@ -37,7 +37,9 @@ verificación requerida, criterios de aceptación y referencias que correspondan
 G, REQ, AC, INV y ACT son elementos identificables dentro de la RFC.
 Sus referencias se rigen por
 [NOMENCLATURE.md](NOMENCLATURE.md#elementos-internos).
-Su definición permanece en la RFC.
+Las definiciones de G, REQ, AC y ACT permanecen en la RFC.
+Los elementos INV referencian su fuente normativa conforme a
+[INVARIANT.md](INVARIANT.md#fuente-y-pertenencia).
 
 El cuerpo distingue lo exigido o previsto de lo observado durante una ejecución.
 No incorpora notas de cumplimentación, recordatorios de uso ni explicaciones
