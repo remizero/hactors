@@ -45,3 +45,6 @@
 [x] Agrupar la normativa de artefactos en specs/artefacts/ y trasladar el índice a ARTEFACTS.md en la raíz.
 [x] Ajustar referencias y verificar enlaces, plantillas y compatibilidad de la CLI tras la reorganización.
 [x] Mantener ARTEFACTS.md en specs/ y ajustar sus referencias y consumidores.
+[x] Definir el núcleo, las extensiones condicionadas y el orden de las secciones de RFC.
+[x] Reducir la plantilla RFC y añadir fragmentos de extensión sin instrucciones incrustadas.
+[x] Adaptar y verificar la CLI y su documentación para componer las secciones de RFC.

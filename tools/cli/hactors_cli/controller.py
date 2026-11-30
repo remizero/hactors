@@ -63,6 +63,48 @@ class RfcController:
         block = vocabulary.split("## Tipos de RFC\n", 1)[-1].split("\n## ", 1)[0]
         return re.findall(r"^- ([A-Z]+):", block, re.M)
 
+    def _layout(self):
+        required = re.findall(r"^## (.+)$", self._template(), re.M)
+        extensions = (self.root / "specs/templates/RFC_EXTENSIONS_TEMPLATE.md").read_text(encoding="utf-8")
+        optional = re.findall(r"^## (.+)$", extensions, re.M)
+        structure = (self.root / "specs/artefacts/RFC_STRUCTURE.md").read_text(encoding="utf-8")
+        order = re.findall(r"^- `([^`]+)`:", structure, re.M)
+        historical = (self.root / "specs/templates/history/RFC_TEMPLATE_v1.md").read_text(encoding="utf-8")
+        legacy = re.findall(r"^## (.+)$", historical, re.M)
+        if (len(set(required + optional)) != len(required + optional)
+            or len(set(order)) != len(order) or set(order) != set(required + optional)
+            or [h for h in order if h in required] != required
+            or [h for h in order if h in optional] != optional):
+            raise RfcError("La estructura normativa y las plantillas RFC no son coherentes.")
+        return required, order, legacy
+
+    @staticmethod
+    def _section_spans(text):
+        spans, fence, offset = [], None, 0
+        for line in text.splitlines(keepends=True):
+            marker = re.match(r"^\s{0,3}(`{3,}|~{3,})", line)
+            if marker and fence is None:
+                fence = marker[1]
+            elif marker and fence and marker[1][0] == fence[0] and len(marker[1]) >= len(fence):
+                fence = None
+            elif fence is None and line.startswith("## "):
+                spans.append((line[3:].rstrip("\r\n"), offset, offset + len(line)))
+            offset += len(line)
+        if fence:
+            raise RfcError("La RFC contiene un bloque de código sin cerrar.")
+        return [(name, start, body, spans[i + 1][1] if i + 1 < len(spans) else len(text))
+                for i, (name, start, body) in enumerate(spans)]
+
+    def _section_order(self, text):
+        required, order, legacy = self._layout()
+        headings = [name for name, *_ in self._section_spans(text)]
+        if headings == legacy:
+            return legacy
+        if (len(set(headings)) != len(headings) or not set(required) <= set(headings)
+            or headings != [h for h in order if h in headings]):
+            raise RfcError("Las secciones de la RFC no corresponden a la estructura normativa.")
+        return order
+
     @staticmethod
     def _set_metadata(text, key, value):
         before, separator, rest = text.partition("## Metadata\n")
@@ -106,8 +148,9 @@ class RfcController:
                 fence = None
             elif fence is None:
                 visible.append(line)
-        if fence or re.findall(r"^## (.+)$", "\n".join(visible), re.M) != re.findall(r"^## (.+)$", template, re.M):
-            raise RfcError("Las secciones de la RFC no corresponden a la plantilla.")
+        if fence:
+            raise RfcError("La RFC contiene un bloque de código sin cerrar.")
+        self._section_order(text)
         if sum(line.startswith("# ") for line in visible) != 1:
             raise RfcError("La RFC debe tener un único encabezado principal.")
         return path, text, fields
@@ -161,16 +204,27 @@ class RfcController:
             text, count = re.subn(pattern, lambda m: f"{m[1]} {value}".rstrip(), text, flags=re.M)
             if count != 1:
                 raise RfcError(f"Campo ausente o duplicado: {key}")
-        headings = re.findall(r"^## (.+)$", self._template(), re.M)
+        headings = self._section_order(text)
         for heading, value in sections.items():
             if heading not in headings or heading == "Metadata":
                 raise RfcError(f"Sección no editable: {heading}")
             if not isinstance(value, str) or re.search(r"^#{1,2} ", value, re.M) or "\x00" in value:
                 raise RfcError(f"Contenido inválido para la sección {heading}.")
-            pattern = rf"(^## {re.escape(heading)}\n).*?(?=^## |\Z)"
-            text, count = re.subn(pattern, lambda m: m[1] + "\n" + value.strip() + "\n\n", text, flags=re.M | re.S)
-            if count != 1:
-                raise RfcError(f"Sección ausente o duplicada: {heading}")
+            # Comprueba cercas antes de persistir y evita editar ejemplos Markdown.
+            self._section_spans(value)
+            spans = self._section_spans(text)
+            existing = next((span for span in spans if span[0] == heading), None)
+            if existing:
+                _, _, body, end = existing
+                text = text[:body] + "\n" + value.strip() + "\n\n" + text[end:]
+            elif value.strip():
+                following = next((span for span in spans
+                                  if headings.index(span[0]) > headings.index(heading)), None)
+                position = following[1] if following else len(text)
+                block = f"## {heading}\n\n{value.strip()}\n\n"
+                text = text[:position].rstrip() + "\n\n" + block + text[position:]
+            else:
+                raise RfcError(f"La extensión {heading} requiere contenido para incorporarse.")
         return text.rstrip() + "\n"
 
     @staticmethod

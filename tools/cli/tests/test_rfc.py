@@ -35,6 +35,8 @@ class RfcTests(unittest.TestCase):
     def test_creation_uses_template_and_types_from_normative_sources(self):
         template = self.root / "specs/templates/RFC_TEMPLATE.md"
         template.write_text(template.read_text() + "\n## Nueva sección\n")
+        structure = self.root / "specs/artefacts/RFC_STRUCTURE.md"
+        structure.write_text(structure.read_text() + "\n- `Nueva sección`: obligatoria de prueba.\n")
         vocabulary = self.root / "specs/ARTEFACTS.md"
         vocabulary.write_text(vocabulary.read_text().replace("- IM: implementation.", "- ZZ: experimental."))
         with self.assertRaises(RfcError):
@@ -45,6 +47,66 @@ class RfcTests(unittest.TestCase):
         self.assertIn("- **status:** proposed", result.content)
         self.assertNotIn("<identificador>", result.content)
         self.assertNotIn("<Título>", result.content)
+
+    def test_minimal_creation_omits_conditional_sections(self):
+        result = self.create()
+        self.assertIn("## Propuesta\n", result.content)
+        self.assertNotIn("## Arquitectura propuesta\n", result.content)
+        self.assertNotIn("## Acciones\n", result.content)
+        self.assertNotIn("## Contratos e interfaces\n", result.content)
+        self.assertEqual(self.controller.transition_options("demo", result.identity)["targets"],
+                         ["draft", "approved", "superseded"])
+
+    def test_extensions_are_inserted_in_normative_order_and_can_be_updated(self):
+        result = self.create(sections={
+            "Acciones": "### ACT-01\n\nImplementar el contrato.",
+            "Contratos e interfaces": "Contrato de archivos.",
+            "Fuera de alcance": "Migrar proyectos externos.",
+        })
+        self.assertLess(result.content.index("## Fuera de alcance"), result.content.index("## Requerimientos"))
+        self.assertLess(result.content.index("## Contratos e interfaces"), result.content.index("## Verificación requerida"))
+        self.assertLess(result.content.index("## Verificación requerida"), result.content.index("## Acciones"))
+        updated = self.controller.update("demo", result.identity, sections={
+            "Arquitectura propuesta": "Controlador compartido.",
+            "Contratos e interfaces": "Contrato de archivos versionado.",
+        })
+        self.assertEqual(updated.content.count("## Contratos e interfaces\n"), 1)
+        self.assertLess(updated.content.index("## Arquitectura propuesta"), updated.content.index("## Contratos e interfaces"))
+        self.assertIn("### ACT-01", updated.content)
+        self.controller.transition("demo", result.identity, "approved", actor="human")
+
+    def test_invalid_section_layouts_are_rejected_before_transition(self):
+        result = self.create()
+        variants = [
+            result.content.replace("## Propuesta\n", ""),
+            result.content + "\n## Contexto\nDuplicado\n",
+            result.content.replace("## Propuesta\n", "## Acciones\n\n## Propuesta\n"),
+            result.content + "\n## Extensión desconocida\n",
+        ]
+        for content in variants:
+            result.path.write_text(content)
+            with self.subTest(content=content), self.assertRaises(RfcError):
+                self.controller.transition("demo", result.identity, "approved", actor="human")
+            self.assertEqual(result.path.read_text(), content)
+
+    def test_historical_layout_is_recognized_without_rewriting_it(self):
+        result = self.create()
+        historical = (self.root / "specs/templates/history/RFC_TEMPLATE_v1.md").read_text()
+        text = result.content.partition("## Contexto")[0] + "## Contexto" + historical.partition("## Contexto")[2]
+        result.path.write_text(text)
+        updated = self.controller.update("demo", result.identity, sections={"Contexto": "Antecedente histórico."})
+        self.assertIn("## Contratos ABI y API", updated.content)
+        self.assertNotIn("## Propuesta\n", updated.content)
+        self.assertEqual(self.controller.transition_options("demo", result.identity)["targets"],
+                         ["draft", "approved", "superseded"])
+        approved = self.controller.transition("demo", result.identity, "approved", actor="human")
+        self.assertEqual(approved.content, updated.content.replace("**status:** proposed", "**status:** approved", 1))
+
+    def test_invalid_extensions_do_not_create_a_project_or_consume_identity(self):
+        for content in ("", "```text\nSin cerrar", "Texto\n## Metadata\n"):
+            with self.subTest(content=content), self.assertRaises(RfcError):
+                self.create(sections={"Contratos e interfaces": content})
+        self.assertFalse((self.root / "projects/demo").exists())
 
     def test_all_in_one_and_incremental_update(self):
         result = self.create(fields={"scope": "Local"}, sections={"Objetivos": "### G-01\n\nInferencia."})

@@ -101,6 +101,9 @@ recibe un `ProjectResult` con identidad, ruta y contenido.
 
 Crea una RFC en `projects/<proyecto>/rfcs/` a partir de la
 [plantilla](../specs/templates/RFC_TEMPLATE.md), con su identidad asignada.
+La creación incluye el núcleo mínimo. Las secciones condicionadas se incorporan
+al aportar su contenido mediante las opciones de sección, según
+[la estructura normativa](../specs/artefacts/RFC_STRUCTURE.md#orden-y-condiciones-de-inclusión).
 
 Opciones:
 
@@ -231,7 +234,16 @@ Compartidas por `create-rfc` y `update-rfc`:
 `--field`, `--section` y `--section-file` pueden repetirse con claves distintas.
 Una sección se sustituye completa, incluidas sus subsecciones.
 Los encabezados se toman literalmente de la
-[plantilla](../specs/templates/RFC_TEMPLATE.md).
+[plantilla mínima](../specs/templates/RFC_TEMPLATE.md) y de los
+[fragmentos de extensión](../specs/templates/RFC_EXTENSIONS_TEMPLATE.md).
+Una extensión ausente se inserta en el orden normativo, independientemente del
+orden de las opciones; requiere contenido no vacío. Si existe, se sustituye.
+Por ejemplo, `--section 'Contratos e interfaces=Formato JSON versionado.'`
+incorpora esa sección sin exigir arquitectura ni contratos ABI.
+La CLI comprueba encabezados, unicidad y orden; no decide automáticamente
+qué extensiones exige la naturaleza del cambio ni si el contenido es suficiente.
+Las RFC con el formato histórico se reconocen y conservan su estructura;
+no se migran al leerlas, editarlas o cambiar su estado.
 
 `--data archivo.json` admite un objeto como este; JSON es solo un formato de
 entrada opcional, el artefacto persistido sigue siendo Markdown puro:

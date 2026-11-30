@@ -7,7 +7,8 @@ Es propietaria del requerimiento propuesto y, tras su aprobación, de la definic
 congelada contra la que se conduce y comprueba el trabajo.
 
 La RFC no registra los resultados observados de sus ejecuciones.
-Su estructura documental es [RFC_TEMPLATE.md](../templates/RFC_TEMPLATE.md).
+Su estructura se rige por [RFC_STRUCTURE.md](RFC_STRUCTURE.md), con
+[RFC_TEMPLATE.md](../templates/RFC_TEMPLATE.md) como plantilla mínima.
 Su participación en la ejecución se define en
 [HACTORS_SYSTEM.md](../HACTORS_SYSTEM.md).
 
@@ -28,11 +29,8 @@ Las dos referencias deben ser coherentes cuando se registra una sustitución.
 
 ## Contenido
 
-El cuerpo expresa contexto, problema, objetivos, requerimientos, restricciones,
-invariantes, alcance excluido, especificaciones aplicables y solución propuesta.
-Incluye los contratos, cambios de propiedad, dependencias, acciones, migración,
-beneficios, riesgos, alternativas, consecuencias previstas, impacto documental,
-verificación requerida, criterios de aceptación y referencias que correspondan.
+Las secciones obligatorias, las condiciones de inclusión de extensiones y su
+orden se definen en [RFC_STRUCTURE.md](RFC_STRUCTURE.md#orden-y-condiciones-de-inclusión).
 
 G, REQ, AC, INV y ACT son elementos identificables dentro de la RFC.
 Sus referencias se rigen por
