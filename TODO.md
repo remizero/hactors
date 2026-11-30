@@ -39,3 +39,4 @@
 [x] Integrar la normativa nueva y verificar esquemas, referencias y límites de líneas.
 [x] Definir INV con fuentes normativas, pertenencia, catálogo común, aplicabilidad y vigencia.
 [x] Integrar INV en la normativa existente y verificar coherencia, enlaces y límite de líneas.
+[x] Excluir projects/ de Git y retirar su contenido del índice conservando los archivos locales.

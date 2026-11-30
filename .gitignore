@@ -1,2 +1,2 @@
-# El bloqueo se crea localmente; el manifiesto y el estado persistido se conservan.
-projects/*/.hactors/*.lock
+# Datos locales de los proyectos bajo seguimiento.
+/projects/
