@@ -9,8 +9,8 @@ conclusión de cumplimiento en ese contexto.
 ## Identidad y estructura
 
 Su identidad y ubicación se rigen por
-[NOMENCLATURE.md](NOMENCLATURE.md#objetivos-en-ejecución).
-La estructura YAML es [G_TEMPLATE.yaml](templates/G_TEMPLATE.yaml).
+[NOMENCLATURE.md](../NOMENCLATURE.md#objetivos-en-ejecución).
+La estructura YAML es [G_TEMPLATE.yaml](../templates/G_TEMPLATE.yaml).
 Sus campos y correspondencia se definen en
 [EVALUATION.md](EVALUATION.md#alcance-y-estructura-común).
 Su elemento de origen se resuelve en la sección Objetivos de la RFC.

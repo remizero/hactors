@@ -79,7 +79,7 @@ Al abrir un documento, el panel derecho consulta las transiciones disponibles
 mediante `RfcController.transition_options`. El estado se extrae del Markdown;
 no se mantiene una copia editable en YAML o JSON para decidir las operaciones.
 La conversión a HTML se utiliza solo para la presentación del contenido.
-Las reglas de estados se definen en [RFC.md](../specs/RFC.md#ciclo-de-vida).
+Las reglas de estados se definen en [RFC.md](../specs/artefacts/RFC.md#ciclo-de-vida).
 La comprobación del estado previamente observado lee el registro individual
 de esa RFC, cuya ubicación define
 [NOMENCLATURE.md](../specs/NOMENCLATURE.md#registros-de-control-rfc).
@@ -100,7 +100,7 @@ Estas marcas no constituyen autenticación del operador.
 botón de aceptación y un enlace para cancelar. Seleccionar o cancelar no cambia
 el estado. El archivo seleccionado debe corresponder a una RFC ya incorporada
 al mismo proyecto, coincidir con su contenido persistido y satisfacer
-[las reglas de sustitución](../specs/RFC.md#sustitución).
+[las reglas de sustitución](../specs/artefacts/RFC.md#sustitución).
 La selección no importa ni modifica la RFC sucesora. Se admite un máximo de 1 MiB.
 Al aceptar se asigna la referencia y se fija el estado en la misma operación.
 

@@ -17,8 +17,8 @@ Las INV de un proyecto se definen en sus documentos de `standards/`.
 Cada definición identifica su pertenencia: HACTORS o un proyecto concreto.
 
 La fuente propietaria conserva la propiedad exigida y sus condiciones.
-Las referencias se rigen por [FUNDATIONS.md, norma 1](FUNDATIONS.md#norma-1)
-y la precedencia por [ARTIFACTS.md](ARTIFACTS.md#autoridad).
+Las referencias se rigen por [FUNDATIONS.md, norma 1](../FUNDATIONS.md#norma-1)
+y la precedencia por [ARTEFACTS.md](../ARTEFACTS.md#autoridad).
 
 Una RFC o una ADR puede originar la incorporación de una INV a su fuente
 normativa. La referencia al origen conserva la trazabilidad sin convertirlo
@@ -65,7 +65,7 @@ de terminación declarada o una disposición normativa explícita de su fuente.
 La modificación de una definición se rige por su fuente propietaria.
 Las ejecuciones anteriores conservan la referencia a la revisión aplicada;
 no se reinterpretan silenciosamente con una revisión posterior.
-La conservación se rige por [ARTIFACTS.md](ARTIFACTS.md#conservación).
+La conservación se rige por [ARTEFACTS.md](../ARTEFACTS.md#conservación).
 
 ## Aplicación y evaluación por ejecución
 

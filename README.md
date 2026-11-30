@@ -84,6 +84,6 @@ RFCs = structural unit of evolution
 Artifacts / Evidence / Decisions = traceability mechanisms
 ```
 
-Los [artefactos](specs/ARTIFACTS.md) contienen conocimiento; cada artefacto y cada instancia portan su propia identidad y estado; las relaciones contienen estructura.
+Los [artefactos](specs/ARTEFACTS.md) contienen conocimiento; cada artefacto y cada instancia portan su propia identidad y estado; las relaciones contienen estructura.
 
 La provenance debe ser preservable y auditable, pero no necesariamente embebida en el artefacto que la describe.

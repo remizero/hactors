@@ -45,11 +45,11 @@ class ProjectController:
         self.root = Path(root).resolve()
 
     def _new(self, name, description):
-        vocabulary = (self.root / "specs/ARTIFACTS.md").read_text(encoding="utf-8")
+        vocabulary = (self.root / "specs/ARTEFACTS.md").read_text(encoding="utf-8")
         block = vocabulary.split("## Tipos de RFC\n", 1)[-1].split("\n## ", 1)[0]
         types = re.findall(r"^- ([A-Z]+):", block, re.M)
         if not types:
-            raise ProjectError("No se encuentran los tipos de RFC en ARTIFACTS.md.")
+            raise ProjectError("No se encuentran los tipos de RFC en ARTEFACTS.md.")
         counters = dict.fromkeys(("task", "action", "plan", "harness", "evidence", "finding", "adr"), 0)
         counters.update({f"rfc_{kind.lower()}": 0 for kind in types})
         return {"name": name, "description": description,

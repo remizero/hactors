@@ -11,8 +11,8 @@ su evaluación se rige por [EVALUATION.md](EVALUATION.md).
 ## Identidad y estructura
 
 La identidad y ubicación se definen en
-[NOMENCLATURE.md](NOMENCLATURE.md#acciones-en-ejecución).
-La estructura es [ACT_TEMPLATE.yaml](templates/ACT_TEMPLATE.yaml).
+[NOMENCLATURE.md](../NOMENCLATURE.md#acciones-en-ejecución).
+La estructura es [ACT_TEMPLATE.yaml](../templates/ACT_TEMPLATE.yaml).
 `source.rfc` identifica la RFC aprobada y `source.element` un ACT único,
 existente y no vacío de su sección Acciones; `execution` identifica la ejecución.
 Esas referencias y `source_sha256` quedan inmutables al materializarse.
@@ -50,7 +50,7 @@ No se define reapertura de un ACT finalizado ni se borran intentos fallidos.
 ## Historial y actualización
 
 `history` es una secuencia de eventos según
-[ACT_EVENT_TEMPLATE.yaml](templates/ACT_EVENT_TEMPLATE.yaml).
+[ACT_EVENT_TEMPLATE.yaml](../templates/ACT_EVENT_TEMPLATE.yaml).
 La posición del evento, numerada desde uno, es su referencia local estable.
 Los eventos se anexan; no se eliminan, reordenan ni sobrescriben.
 

@@ -9,8 +9,8 @@ en una ejecución concreta. La definición exigida pertenece a
 ## Identidad y estructura
 
 Su identidad y ubicación se definen en
-[NOMENCLATURE.md](NOMENCLATURE.md#requerimientos-y-criterios-en-ejecución).
-Su estructura es [REQ_TEMPLATE.yaml](templates/REQ_TEMPLATE.yaml), con los
+[NOMENCLATURE.md](../NOMENCLATURE.md#requerimientos-y-criterios-en-ejecución).
+Su estructura es [REQ_TEMPLATE.yaml](../templates/REQ_TEMPLATE.yaml), con los
 campos de [EVALUATION.md](EVALUATION.md#alcance-y-estructura-común).
 El elemento de origen pertenece a la sección Requerimientos de la RFC.
 La descripción y las asociaciones de definición se resuelven desde esa fuente;

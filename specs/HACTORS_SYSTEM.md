@@ -17,6 +17,8 @@ normativa y con qué resultados y evidencias.
 - `tools/`: también aloja las herramientas de CI/CD del sistema.
 
 La raíz contiene además `LICENSE`, `README.md` y `TODO.md`.
+El índice normativo es [ARTEFACTS.md](ARTEFACTS.md). La normativa de las familias y sus reglas
+comunes se agrupan en `specs/artefacts/`; sus plantillas, en `specs/templates/`.
 
 ## Disciplina de trabajo
 
@@ -50,23 +52,23 @@ ejecución; las posteriores conservan los registros de las anteriores.
 
 ## Inicio y desarrollo
 
-La RFC se prepara conforme a [RFC.md](RFC.md), utilizando
+La RFC se prepara conforme a [RFC.md](artefacts/RFC.md), utilizando
 [RFC_TEMPLATE.md](templates/RFC_TEMPLATE.md).
 Para solicitar su ejecución basta un prompt que identifique el archivo adjunto
 o su ruta, por ejemplo «Ejecutar la RFC adjunta» o «Ejecutar la RFC ruta/RFC.md».
 No se requiere una TASK independiente para iniciar la ejecución.
 La solicitud no sustituye la aprobación exigida por el
-[ciclo de vida de la RFC](RFC.md#ciclo-de-vida).
+[ciclo de vida de la RFC](artefacts/RFC.md#ciclo-de-vida).
 
 La propiedad de información de cada familia se define en
-[ARTIFACTS.md](ARTIFACTS.md#familias-y-propiedad-de-información).
+[ARTEFACTS.md](ARTEFACTS.md#familias-y-propiedad-de-información).
 
-La materialización de G, REQ y AC se define en [GOAL.md](GOAL.md),
-[REQUIREMENT.md](REQUIREMENT.md) y [ACCEPTANCE_CRITERION.md](ACCEPTANCE_CRITERION.md),
-con reglas comunes en [EVALUATION.md](EVALUATION.md).
+La materialización de G, REQ y AC se define en [GOAL.md](artefacts/GOAL.md),
+[REQUIREMENT.md](artefacts/REQUIREMENT.md) y [ACCEPTANCE_CRITERION.md](artefacts/ACCEPTANCE_CRITERION.md),
+con reglas comunes en [EVALUATION.md](artefacts/EVALUATION.md).
 La aplicación de INV se rige por
-[INVARIANT.md](INVARIANT.md#aplicación-y-evaluación-por-ejecución).
-El registro del trabajo de ACT se define en [ACTION.md](ACTION.md).
+[INVARIANT.md](artefacts/INVARIANT.md#aplicación-y-evaluación-por-ejecución).
+El registro del trabajo de ACT se define en [ACTION.md](artefacts/ACTION.md).
 
 Los artefactos residen en sus directorios de proyecto; la instancia los
 relaciona conforme a [FUNDATIONS.md, norma 1](FUNDATIONS.md#norma-1).

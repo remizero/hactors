@@ -9,8 +9,8 @@ el criterio por sí solo no demuestra un resultado favorable.
 
 ## Identidad y estructura
 
-Se aplica [NOMENCLATURE.md](NOMENCLATURE.md#requerimientos-y-criterios-en-ejecución).
-La estructura es [AC_TEMPLATE.yaml](templates/AC_TEMPLATE.yaml), con los campos
+Se aplica [NOMENCLATURE.md](../NOMENCLATURE.md#requerimientos-y-criterios-en-ejecución).
+La estructura es [AC_TEMPLATE.yaml](../templates/AC_TEMPLATE.yaml), con los campos
 de [EVALUATION.md](EVALUATION.md#alcance-y-estructura-común).
 El origen se resuelve en Criterios de aceptación de la RFC; se aplica
 [la integridad común](EVALUATION.md#resolución-e-integridad).

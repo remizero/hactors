@@ -7,14 +7,14 @@ Es propietaria del requerimiento propuesto y, tras su aprobación, de la definic
 congelada contra la que se conduce y comprueba el trabajo.
 
 La RFC no registra los resultados observados de sus ejecuciones.
-Su estructura documental es [RFC_TEMPLATE.md](templates/RFC_TEMPLATE.md).
+Su estructura documental es [RFC_TEMPLATE.md](../templates/RFC_TEMPLATE.md).
 Su participación en la ejecución se define en
-[HACTORS_SYSTEM.md](HACTORS_SYSTEM.md).
+[HACTORS_SYSTEM.md](../HACTORS_SYSTEM.md).
 
 ## Identidad
 
 La identidad y el nombre del archivo se rigen por
-[NOMENCLATURE.md](NOMENCLATURE.md#combinaciones-admitidas).
+[NOMENCLATURE.md](../NOMENCLATURE.md#combinaciones-admitidas).
 
 ## Metadata
 
@@ -36,7 +36,7 @@ verificación requerida, criterios de aceptación y referencias que correspondan
 
 G, REQ, AC, INV y ACT son elementos identificables dentro de la RFC.
 Sus referencias se rigen por
-[NOMENCLATURE.md](NOMENCLATURE.md#elementos-internos).
+[NOMENCLATURE.md](../NOMENCLATURE.md#elementos-internos).
 Las definiciones de G, REQ, AC y ACT permanecen en la RFC.
 Los elementos INV referencian su fuente normativa conforme a
 [INVARIANT.md](INVARIANT.md#fuente-y-pertenencia).
@@ -80,12 +80,12 @@ que un fallo deje una sustitución parcialmente registrada.
 ## Registro de control
 
 Cada RFC tiene un registro individual conforme a
-[NOMENCLATURE.md](NOMENCLATURE.md#registros-de-control-rfc).
+[NOMENCLATURE.md](../NOMENCLATURE.md#registros-de-control-rfc).
 `rfc_ref` identifica la RFC y debe coincidir con el nombre del registro y con
 la identidad del documento al que se aplica la operación.
 El registro conserva el estado observado, el hash y el historial de operaciones;
 no incorpora la especificación ni los resultados de ejecución.
-Su conservación se rige por [ARTIFACTS.md](ARTIFACTS.md#conservación).
+Su conservación se rige por [ARTEFACTS.md](../ARTEFACTS.md#conservación).
 
 ## Comprobación de inmutabilidad
 

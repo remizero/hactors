@@ -42,3 +42,6 @@
 [x] Excluir projects/ de Git y retirar su contenido del índice conservando los archivos locales.
 [x] Definir ACT y sus plantillas con ciclo de vida, historial y procedencia retrospectiva.
 [x] Integrar ACT en la normativa y verificar plantillas, enlaces y límites de líneas.
+[x] Agrupar la normativa de artefactos en specs/artefacts/ y trasladar el índice a ARTEFACTS.md en la raíz.
+[x] Ajustar referencias y verificar enlaces, plantillas y compatibilidad de la CLI tras la reorganización.
+[x] Mantener ARTEFACTS.md en specs/ y ajustar sus referencias y consumidores.

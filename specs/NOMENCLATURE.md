@@ -4,8 +4,8 @@
 
 Este documento define la escritura de nombres e identificadores de artefactos,
 elementos internos e instancias. Las familias y los tipos se definen en
-[ARTIFACTS.md](ARTIFACTS.md#familias-y-propiedad-de-información) y
-[tipos de RFC](ARTIFACTS.md#tipos-de-rfc).
+[ARTEFACTS.md](ARTEFACTS.md#familias-y-propiedad-de-información) y
+[tipos de RFC](ARTEFACTS.md#tipos-de-rfc).
 
 ## Artefactos
 
@@ -29,7 +29,7 @@ a cada lado. La extensión de los documentos Markdown es `.md`.
 ## Combinaciones admitidas
 
 Las RFC llevan uno de los tipos definidos en
-[ARTIFACTS.md](ARTIFACTS.md#tipos-de-rfc).
+[ARTEFACTS.md](ARTEFACTS.md#tipos-de-rfc).
 Su patrón es `RFC-TIPOnnnnn — Descripción corta.md`.
 El identificador y el título se declaran en el encabezado principal de la RFC.
 
@@ -65,7 +65,7 @@ Su ubicación y función se definen en
 El registro se aloja en `.hactors/rfcs/` dentro del proyecto y se nombra
 con la identidad completa de la RFC y extensión `.json`, sin descripción.
 No tiene identidad ni correlativo independientes.
-Su contenido se define en [RFC.md](RFC.md#registro-de-control).
+Su contenido se define en [RFC.md](artefacts/RFC.md#registro-de-control).
 
 ## Elementos internos
 
@@ -78,9 +78,9 @@ Para ACT, las de [acciones en ejecución](#acciones-en-ejecución).
 Una evaluación debe poder referenciarse mediante proyecto, RFC, ejecución y
 elemento local; el identificador local por sí solo no identifica una evaluación única.
 La serialización de la referencia completa y las demás familias quedan por definir.
-Su propiedad dentro de una RFC se define en [RFC.md](RFC.md#contenido).
+Su propiedad dentro de una RFC se define en [RFC.md](artefacts/RFC.md#contenido).
 La identidad de las INV y su catálogo queda pendiente conforme a
-[INVARIANT.md](INVARIANT.md#desarrollo-pendiente); no se les asigna aquí
+[INVARIANT.md](artefacts/INVARIANT.md#desarrollo-pendiente); no se les asigna aquí
 un correlativo de proyecto por figurar en una RFC.
 
 ### Objetivos en ejecución
@@ -89,7 +89,7 @@ G conserva el identificador del objetivo de origen en la RFC, sin reservar
 un correlativo de proyecto. Su archivo es `<identificador-local>.yaml`,
 sin descripción, dentro de `goals/` de su ejecución.
 Su ruta es `projects/<proyecto>/instances/<RFC>/execution_nnnnn/goals/<G>.yaml`.
-El contenido se define en [GOAL.md](GOAL.md#identidad-y-estructura).
+El contenido se define en [GOAL.md](artefacts/GOAL.md#identidad-y-estructura).
 
 ### Requerimientos y criterios en ejecución
 
@@ -98,8 +98,8 @@ sin reservar correlativos del proyecto. El archivo es `<identificador-local>.yam
 sin descripción, dentro de `requirements/` para REQ y `acceptance_criteria/`
 para AC, en la misma ejecución. Se aplican las
 [referencias de elementos internos](#elementos-internos).
-El contenido se define en [REQUIREMENT.md](REQUIREMENT.md#identidad-y-estructura)
-y [ACCEPTANCE_CRITERION.md](ACCEPTANCE_CRITERION.md#identidad-y-estructura).
+El contenido se define en [REQUIREMENT.md](artefacts/REQUIREMENT.md#identidad-y-estructura)
+y [ACCEPTANCE_CRITERION.md](artefacts/ACCEPTANCE_CRITERION.md#identidad-y-estructura).
 
 ### Acciones en ejecución
 
@@ -107,12 +107,12 @@ ACT conserva el identificador de su acción de origen, sin reservar un correlati
 de proyecto. Su archivo es `<identificador-local>.yaml`, sin descripción,
 dentro de `actions/` de su ejecución. La referencia completa identifica proyecto,
 RFC, ejecución y ACT; el identificador local por sí solo no es único.
-El contenido se define en [ACTION.md](ACTION.md#identidad-y-estructura).
+El contenido se define en [ACTION.md](artefacts/ACTION.md#identidad-y-estructura).
 
 ## Descripciones
 
 La descripción debe ser corta y expresar el objeto del documento.
 Cambiarla no asigna una identidad nueva; la posibilidad de modificar un archivo
 se rige por el ciclo de vida de su familia, como el de
-[RFC](RFC.md#ciclo-de-vida).
+[RFC](artefacts/RFC.md#ciclo-de-vida).
 Las restricciones adicionales de caracteres y longitud quedan por especificar.

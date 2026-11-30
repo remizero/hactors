@@ -35,7 +35,7 @@ class RfcTests(unittest.TestCase):
     def test_creation_uses_template_and_types_from_normative_sources(self):
         template = self.root / "specs/templates/RFC_TEMPLATE.md"
         template.write_text(template.read_text() + "\n## Nueva sección\n")
-        vocabulary = self.root / "specs/ARTIFACTS.md"
+        vocabulary = self.root / "specs/ARTEFACTS.md"
         vocabulary.write_text(vocabulary.read_text().replace("- IM: implementation.", "- ZZ: experimental."))
         with self.assertRaises(RfcError):
             self.create()

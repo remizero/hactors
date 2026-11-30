@@ -88,7 +88,7 @@ y guion bajo, comenzando por una letra o número.
 
 `counters` conserva el último correlativo reservado, no la cantidad de archivos
 existentes. Las claves de RFC se obtienen de los tipos definidos en
-[ARTIFACTS.md](../specs/ARTIFACTS.md#tipos-de-rfc); las demás corresponden
+[ARTEFACTS.md](../specs/ARTEFACTS.md#tipos-de-rfc); las demás corresponden
 a las familias independientes actuales. No se incorpora una familia TEST.
 
 No se añaden todavía campos de responsables, estado, repositorio o versión:
@@ -107,11 +107,11 @@ Opciones:
 - `--project NOMBRE`: obligatorio; proyecto de destino. Si no existe, se crea
   implícitamente con su manifiesto.
 - `--type TIPO`: obligatorio; uno de los
-  [tipos admitidos](../specs/ARTIFACTS.md#tipos-de-rfc).
+  [tipos admitidos](../specs/ARTEFACTS.md#tipos-de-rfc).
 - `--title TEXTO`: obligatorio; título que se incorpora al nombre y encabezado.
 - `--actor agent|human`: actor declarado; `agent` por defecto.
 - `--status ESTADO`: estado inicial; `proposed` por defecto. Los valores por
-  actor se definen en [RFC.md](../specs/RFC.md#ciclo-de-vida).
+  actor se definen en [RFC.md](../specs/artefacts/RFC.md#ciclo-de-vida).
 - `--supersedes IDENTIFICADOR`: opcional; referencia a una RFC existente en
   `proposed` o `draft`, estructuralmente válida y sin sucesora asignada.
 - Las [opciones de contenido](#opciones-de-contenido) son opcionales.
@@ -144,7 +144,7 @@ hactors create-rfc --project cosa --type IM --title "Adaptador de inferencia" \
 ## update-rfc
 
 Completa campos o sustituye secciones de una RFC existente mientras su estado
-permite editarla conforme a [RFC.md](../specs/RFC.md#ciclo-de-vida).
+permite editarla conforme a [RFC.md](../specs/artefacts/RFC.md#ciclo-de-vida).
 
 Opciones:
 
@@ -172,7 +172,7 @@ sección. Las rutas de entrada se interpretan desde el directorio actual.
 
 ## transition-rfc
 
-Registra una de las [transiciones permitidas](../specs/RFC.md#ciclo-de-vida).
+Registra una de las [transiciones permitidas](../specs/artefacts/RFC.md#ciclo-de-vida).
 La RFC debe existir en el proyecto y satisfacer la estructura de la plantilla:
 identidad, encabezado, metadata completa, tipo, fecha y secciones en su orden.
 La misma comprobación se aplica a documentos incorporados manualmente.
@@ -208,11 +208,11 @@ El último ejemplo supone que la creación asignó `RFC-IM00003`; debe usarse la
 identidad que realmente devuelva. Si `superseded_by` ya está asignado en la RFC,
 puede omitirse la opción. Una referencia vacía, `null`, inexistente, ambigua,
 a la propia RFC o a una sucesora inválida se rechaza. La coherencia del enlace
-inverso se rige por [RFC.md](../specs/RFC.md#sustitución); no se modifica la sucesora.
+inverso se rige por [RFC.md](../specs/artefacts/RFC.md#sustitución); no se modifica la sucesora.
 Los contadores no se consumen al transicionar.
 
 El estado observado y el historial se conservan en el
-[registro de control de la RFC](../specs/RFC.md#registro-de-control), con actor
+[registro de control de la RFC](../specs/artefacts/RFC.md#registro-de-control), con actor
 declarado, fecha UTC, origen y destino en cada operación registrada.
 `--actor` no autentica a quien invoca la CLI: un agente podría falsear esa
 declaración. El control de identidad del operador sigue sin implementarse.
@@ -310,7 +310,7 @@ Se rechazan actualizaciones de RFC cuyo estado actual sea terminal y se recuerda
 ese estado para detectar una reversión posterior al observarla de nuevo.
 Esto no acredita una revisión de confianza: editar simultáneamente documentos y
 registro o revertir un estado antes de observarlo requiere el control histórico
-de CLI/CI previsto en [RFC.md](../specs/RFC.md#comprobación-de-inmutabilidad),
+de CLI/CI previsto en [RFC.md](../specs/artefacts/RFC.md#comprobación-de-inmutabilidad),
 todavía no implementado. El bloqueo tampoco coordina editores externos.
 
 La creación por defecto produce una propuesta; los estados iniciales alternativos

@@ -59,7 +59,7 @@ class RfcController:
         return text
 
     def _types(self):
-        vocabulary = (self.root / "specs/ARTIFACTS.md").read_text(encoding="utf-8")
+        vocabulary = (self.root / "specs/ARTEFACTS.md").read_text(encoding="utf-8")
         block = vocabulary.split("## Tipos de RFC\n", 1)[-1].split("\n## ", 1)[0]
         return re.findall(r"^- ([A-Z]+):", block, re.M)
 
@@ -187,7 +187,7 @@ class RfcController:
         if status not in {"proposed", "draft", "approved"} or (actor == "agent" and status != "proposed"):
             raise RfcError("El agente solo crea proposed; el humano puede crear proposed, draft o approved.")
         if rfc_type not in self._types():
-            raise RfcError("Tipo no admitido por ARTIFACTS.md.")
+            raise RfcError("Tipo no admitido por ARTEFACTS.md.")
         if not isinstance(title, str) or not title.strip() or any(
             ord(c) < 32 or c in '/\\<>' for c in title
         ) or len(title.encode("utf-8")) > 180:

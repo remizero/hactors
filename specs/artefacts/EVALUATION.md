@@ -24,7 +24,7 @@ el esquema de su manifiesto sigue pendiente.
 
 La descripción y los atributos de definición se resuelven desde la RFC y se
 presentan con su procedencia; no se persiste una segunda definición editable,
-conforme a [FUNDATIONS.md](FUNDATIONS.md#norma-1).
+conforme a [FUNDATIONS.md](../FUNDATIONS.md#norma-1).
 
 El cuerpo comprende desde el final del encabezado del elemento hasta el siguiente
 encabezado Markdown del mismo nivel o superior. Los encabezados dentro de
